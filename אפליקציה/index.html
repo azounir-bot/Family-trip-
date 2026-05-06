@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Vietnam 2026"/>
+<title>Vietnam 2026 🌿</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  /* Essential Leaflet CSS - inlined as fallback in case CDN fails */
+  .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+  .leaflet-container{overflow:hidden}
+  .leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}
+  .leaflet-tile{filter:inherit;visibility:hidden}
+  .leaflet-tile-loaded{visibility:inherit}
+  .leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}
+  .leaflet-overlay-pane svg{-moz-user-select:none}
+  .leaflet-pane{z-index:400}
+  .leaflet-tile-pane{z-index:200}
+  .leaflet-overlay-pane{z-index:400}
+  .leaflet-shadow-pane{z-index:500}
+  .leaflet-marker-pane{z-index:600}
+  .leaflet-tooltip-pane{z-index:650}
+  .leaflet-popup-pane{z-index:700}
+  .leaflet-map-pane canvas{z-index:100}
+  .leaflet-map-pane svg{z-index:200}
+  .leaflet-container{background:#ddd;outline-offset:1px}
+  .leaflet-container .leaflet-overlay-pane svg,.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important}
+  .leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}
+  .leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}
+  .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}
+  .leaflet-container{-webkit-tap-highlight-color:transparent}
+  .leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto;float:left;clear:both}
+  .leaflet-right .leaflet-control{float:right}
+  .leaflet-top{top:0}
+  .leaflet-right{right:0}
+  .leaflet-bottom{bottom:0}
+  .leaflet-left{left:0}
+  .leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+  .leaflet-top .leaflet-control{margin-top:10px}
+  .leaflet-bottom .leaflet-control{margin-bottom:10px}
+  .leaflet-left .leaflet-control{margin-left:10px}
+  .leaflet-right .leaflet-control{margin-right:10px}
+  .leaflet-fade-anim .leaflet-popup{opacity:0;transition:opacity .2s linear}
+  .leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}
+  .leaflet-zoom-animated{will-change:transform}
+  .leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+  .leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}
+  .leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+  .leaflet-control-zoom{box-shadow:0 1px 5px rgba(0,0,0,0.65);border-radius:4px}
+  .leaflet-control-zoom a{background-color:#fff;color:#000;width:30px;height:30px;line-height:30px;display:block;text-align:center;text-decoration:none}
+  .leaflet-control-zoom a:hover{background-color:#f4f4f4}
+  .leaflet-control-zoom-in{border-bottom:1px solid #ccc;border-radius:4px 4px 0 0}
+  .leaflet-control-zoom-out{border-radius:0 0 4px 4px}
+  .leaflet-control-attribution{background:rgba(255,255,255,0.7);padding:0 5px;font-size:11px;color:#333}
+  .leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
+  .leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,0.4)}
+  .leaflet-popup-content{margin:13px 19px;line-height:1.4;min-height:1px}
+  .leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}
+  .leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;-webkit-transform:rotate(45deg);transform:rotate(45deg);background:#fff;box-shadow:0 3px 14px rgba(0,0,0,0.4)}
+  .leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 4px 0 0;border:none;text-align:center;width:18px;height:14px;font:16px/14px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:transparent}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body,#root{height:100%}
+  body{font-family:'DM Sans','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div id="root"><div style="display:flex;align-items:center;justify-content:center;height:100vh;background:linear-gradient(160deg,#1B4D45,#2A6B5E);color:white;font-family:sans-serif;font-size:16px">טוען...</div></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const DB_URL = "https://vietnam-trip-2026-77db0-default-rtdb.europe-west1.firebasedatabase.app";
+const ADMIN_PASS = "tokishi1tokishi1";
+
+const USERS = [
+  { id: "nir",   name: "ניר",    icon: "👨", admin: true,  canEdit: true,  pass: ADMIN_PASS },
+  { id: "inbal", name: "ענבל",   icon: "👩", admin: false, canEdit: true,  pass: "cha250908" },
+  { id: "gili",  name: "גילי",   icon: "👧", admin: false, canEdit: true,  pass: "cha250908" },
+  { id: "guest", name: "אורח",   icon: "🧳", admin: false, canEdit: false, pass: null },
+];
+
+const T = {
+  teal:"#2A6B5E",tealDk:"#1B4D45",tealLt:"#E8F4F1",tealMd:"#3D8C7A",
+  sand:"#F7F4EF",white:"#fff",
+  g50:"#F9F9F7",g100:"#F3F4F6",g200:"#E5E7EB",g300:"#D1D5DB",
+  g400:"#9CA3AF",g500:"#6B7280",g600:"#4B5563",g700:"#374151",g900:"#111827",
+  red:"#DC2626",amber:"#D97706",green:"#059669",blue:"#2563EB",
+};
+
+const fb = {
+  get:   async p    => { try{const r=await fetch(`${DB_URL}/${p}.json`);return r.json();}catch{return null;} },
+  set:   async (p,d)=> fetch(`${DB_URL}/${p}.json`,{method:"PUT",body:JSON.stringify(d)}),
+  patch: async (p,d)=> fetch(`${DB_URL}/${p}.json`,{method:"PATCH",body:JSON.stringify(d)}),
+  del:   async p    => fetch(`${DB_URL}/${p}.json`,{method:"DELETE"}),
+  listen:(p,cb)=>{
+    let last=null;
+    const poll=async()=>{
+      try{
+        const r=await fetch(`${DB_URL}/${p}.json`);
+        const d=await r.json();
+        const key=JSON.stringify(d);
+        if(key!==last){last=key;cb(d);}
+      }catch{}
+    };
+    poll();
+    const id=setInterval(poll,3000);
+    return ()=>clearInterval(id);
+  },
+};
+
+const DEF_STOPS=[
+  {id:"s1",city:"האנוי",eng:"Hanoi",icon:"🏮",color:"#C53030",lat:21.0285,lon:105.8542,dateIn:"2026-09-04",dateOut:"2026-09-08",nights:3,notes:"",flag:"🇻🇳",tagline:"בירת הצפון — עיר שלא נרדמת",about:"האנוי יושבת בצפון וייטנאם על גדות נהר ההונג. אחת הערים העתיקות בדרום מזרח אסיה עם יותר מאלף שנות היסטוריה. אווירה של קולוניאליזם צרפתי לצד תרבות וייטנאמית עתיקה — בנייה ישנה, קפה על המדרכה, עשן אגרבת מהמקדשים. צפוף, רועש ומרתק.",chips:["צפון וייטנאם","בירת המדינה","10 מיליון תושבים","אוכל רחוב מהטוב בעולם"],
+   weather:"🌡️ 31–33°C · לח מאוד · גשמי צהריים קצרים",weatherTip:"צאו לסיורים בבוקר מוקדם (7–11) לפני החום והגשם. קחו מטריה קלה — היא תציל אתכם."},
+  {id:"s2",city:"הוי אן",eng:"Hoi An",icon:"🏮",color:"#B7791F",lat:15.8801,lon:108.3380,dateIn:"2026-09-08",dateOut:"2026-09-12",nights:4,notes:"",flag:"🇻🇳",tagline:"עיר הפנסים — כאילו עצר הזמן",about:"הוי אן שוכנת במרכז וייטנאם על נהר Thu Bon, כ-30 ק״מ מדא נאנג. העיר העתיקה שמורה כמעט בשלמותה מהמאות 15–19 ומוכרת כאתר UNESCO. פורט מסחר בינלאומי בעברה — מכאן השפעות יפניות, סיניות ואירופאיות בארכיטקטורה. בלילה מואר בפנסי נייר צבעוניים.",chips:["מרכז וייטנאם","UNESCO World Heritage","30 ק״מ מדא נאנג","חייטים + אוכל + חוף"],
+   weather:"🌡️ 29–32°C · ים לפעמים סוער · גשם אחה״צ",weatherTip:"חוף An Bang בבוקר — אחה״צ לפעמים גלים. העיר העתיקה יפה גם בגשם — פנסים על המים."},
+  {id:"s3",city:"חו צ׳י מין",eng:"HCMC",icon:"🏙️",color:"#6B46C1",lat:10.8231,lon:106.6297,dateIn:"2026-09-11",dateOut:"2026-09-13",nights:2,notes:"",flag:"🇻🇳",tagline:"מטרופולין הדרום — אנרגיה שלא נעצרת",about:"חו צ׳י מין סיטי, הידועה בשמה הישן סייגון, היא העיר הגדולה בוייטנאם עם כ-13 מיליון תושב. שוכנת בדרום המדינה. שונה לחלוטין מהאנוי — מהירה, מודרנית, קפיטליסטית. District 1 הוא הלב הפועם עם ניגוד חד בין בניינים קולוניאליים לגורדי שחקים חדשים.",chips:["דרום וייטנאם","לשעבר סייגון","13 מיליון תושבים","Cu Chi — 40 ק״מ"],
+   weather:"🌡️ 30–33°C · לח · גשמי ערב קצרים",weatherTip:"Cu Chi בבוקר מוקדם לפני החום. הגשם בערב קצר ומרענן — לא מפריע לסיורי לילה."},
+  {id:"s4",city:"פו קווק",eng:"Phu Quoc",icon:"🏖️",color:"#2B6CB0",lat:10.2899,lon:103.9840,dateIn:"2026-09-13",dateOut:"2026-09-17",nights:4,notes:"",flag:"🇻🇳",tagline:"אי הפנינה — וייטנאם על החוף",about:"פו קווק הוא האי הגדול ביותר של וייטנאם, ממוקם במפרץ תאילנד ליד גבול קמבודיה. עד לפני כ-15 שנה היה כפר דייגים נשכח — היום הוא יעד תיירות מתפתח עם חופים בין היפים בדרום מזרח אסיה. המים שקופים ורדודים, הסנרקלינג מצוין.",chips:["מפרץ תאילנד","דרום מערב וייטנאם","האי הגדול בוייטנאם","חופים טורקיז"],
+   weather:"🌡️ 28–31°C · הכי יציב במסלול · לפעמים גלים",weatherTip:"פו קווק הכי פחות מושפע מהמוסון. Sao Beach בבוקר — המים הכי שקטים. בדקו תנאי ים לפני סנורקלינג."},
+  {id:"s5",city:"בנקוק",eng:"Bangkok",icon:"🛕",color:"#975A16",lat:13.7563,lon:100.5018,dateIn:"2026-09-17",dateOut:"2026-09-22",nights:5,notes:"",flag:"🇹🇭",tagline:"בירת תאילנד — כאוס יפהפה",about:"בנקוק היא בירת תאילנד ואחת הערים התיירותיות ביותר בעולם. שוכנת על נהר Chao Phraya. ניגוד מוחלט: מקדשי זהב ליד מרכזי קניות ענקיים, אוכל רחוב ב-50 באט ליד מסעדות מישלן. בלילה מתעוררת לחלוטין — אחת הערים הכי שוות לאוכל בעולם.",chips:["בירת תאילנד","נהר Chao Phraya","10 מיליון תושבים","שוק + ספא + מקדשים"],
+   weather:"🌡️ 30–33°C · לח · גשמי צהריים",weatherTip:"מקדשים בבוקר מוקדם לפני החום. שווקים ואוכל רחוב — עיקר הכיף בלילה כשמתקרר."},
+];
+const DEF_FLIGHTS=[
+  {id:"f1",from:"TLV",to:"BKK",date:"2026-09-04",time:"07:00",airline:"Thai Airways",num:"TG084",price:180,status:"confirmed",notes:"עצירה בבנקוק"},
+  {id:"f2",from:"BKK",to:"HAN",date:"2026-09-04",time:"19:00",airline:"Thai Airways",num:"TG684",price:180,status:"confirmed",notes:"מגיעים ~21:30"},
+  {id:"f3",from:"HAN",to:"DAD",date:"2026-09-08",time:"06:30",airline:"VietJet",num:"VJ138",price:35,status:"planned",notes:"דא נאנג → הוי אן ברכב"},
+  {id:"f4",from:"DAD",to:"SGN",date:"2026-09-12",time:"09:00",airline:"Bamboo",num:"QH201",price:40,status:"planned",notes:""},
+  {id:"f5",from:"SGN",to:"PQC",date:"2026-09-13",time:"14:00",airline:"VietJet",num:"VJ185",price:25,status:"planned",notes:""},
+  {id:"f6",from:"PQC",to:"BKK",date:"2026-09-17",time:"17:00",airline:"Bangkok Airways",num:"PG741",price:90,status:"planned",notes:"ישיר!"},
+  {id:"f7",from:"BKK",to:"TLV",date:"2026-09-22",time:"23:30",airline:"Thai Airways",num:"TG085",price:180,status:"confirmed",notes:"טיסת לילה"},
+];
+const DEF_STAYS=[
+  {id:"h1",stopId:"s1",name:"Airbnb — Old Quarter",type:"airbnb",address:"Old Quarter, Hanoi",checkIn:"2026-09-04",checkOut:"2026-09-08",price:70,perNight:true,booked:false,link:"",notes:"מרפסת + מטבח"},
+  {id:"h2",stopId:"s2",name:"Airbnb — וילה עם בריכה",type:"airbnb",address:"Cam Nam, Hoi An",checkIn:"2026-09-08",checkOut:"2026-09-12",price:120,perNight:true,booked:false,link:"",notes:"בריכה פרטית"},
+  {id:"h3",stopId:"s3",name:"מלון בוטיק District 1",type:"hotel",address:"District 1, HCMC",checkIn:"2026-09-11",checkOut:"2026-09-13",price:85,perNight:true,booked:false,link:"",notes:""},
+  {id:"h4",stopId:"s4",name:"Salinda Resort",type:"resort",address:"Long Beach, Phu Quoc",checkIn:"2026-09-13",checkOut:"2026-09-17",price:130,perNight:true,booked:false,link:"",notes:"בריכת אינפיניטי"},
+  {id:"h5",stopId:"s5",name:"מלון — Sukhumvit",type:"hotel",address:"Sukhumvit, Bangkok",checkIn:"2026-09-17",checkOut:"2026-09-22",price:80,perNight:true,booked:false,link:"",notes:""},
+];
+
+const STAY_TYPES={airbnb:{label:"Airbnb",icon:"🏠",bg:"#FFF5F0",border:"#FECDB0",color:"#C2410C"},hotel:{label:"מלון",icon:"🏨",bg:"#F0F6FF",border:"#BFDBFE",color:"#1E40AF"},resort:{label:"ריזורט",icon:"🏖️",bg:"#F0FBF6",border:"#A7F3D0",color:"#065F46"},hostel:{label:"הוסטל",icon:"🛏️",bg:"#F5F3FF",border:"#DDD6FE",color:"#5B21B6"}};
+
+const ATTR_CATS = {
+  food:    {label:"אוכל",   icon:"🍜", color:"#C2410C", bg:"#FFF5F0"},
+  culture: {label:"תרבות",  icon:"🏛️", color:"#7C3AED", bg:"#F5F3FF"},
+  nature:  {label:"טבע",    icon:"🌊", color:"#0891B2", bg:"#ECFEFF"},
+  shop:    {label:"קניות",  icon:"🛍️", color:"#BE185D", bg:"#FDF2F8"},
+  exp:     {label:"חוויה",  icon:"🎭", color:"#059669", bg:"#ECFDF5"},
+};
+const ATTR_STATUS = {
+  idea: {label:"רעיון",   icon:"🤍", bg:"#F3F4F6", color:"#6B7280", border:"#E5E7EB"},
+  want: {label:"רוצים",   icon:"💚", bg:"#ECFDF5", color:"#065F46", border:"#A7F3D0"},
+  done: {label:"ביצענו",  icon:"✓",  bg:"#DBEAFE", color:"#1E40AF", border:"#93C5FD"},
+};
+
+const DEF_ATTRACTIONS = [
+  {id:"a1", stopId:"s1", cat:"food",    status:"idea", name:"Banh Mi 25",          desc:"כריך אגדי במחיר 30,000 דונג. תור ארוך — שווה כל דקה.",                   addr:"25 Hang Ca, Old Quarter"},
+  {id:"a2", stopId:"s1", cat:"food",    status:"idea", name:"Pho Thin",            desc:"פו בקר אגדי. להגיע ב-6 בבוקר כשהוא הכי טרי.",                              addr:"13 Lo Duc"},
+  {id:"a3", stopId:"s1", cat:"food",    status:"idea", name:"Bun Cha Obama",       desc:"המסעדה שאובמה ואנתוני בורדיין אכלו בה. בון צ׳ה קלאסי.",                    addr:"24 Le Van Huu"},
+  {id:"a4", stopId:"s1", cat:"culture", status:"idea", name:"Old Quarter — סיור",  desc:"36 הרחובות העתיקים. הליכה רגלית בבוקר לפני שהחום מתחיל.",                  addr:"Hoan Kiem District"},
+  {id:"a5", stopId:"s1", cat:"culture", status:"idea", name:"מקדש Ngoc Son",       desc:"מקדש על אגם Hoan Kiem. גשר אדום מפורסם, אווירה רגועה.",                   addr:"Hoan Kiem Lake"},
+  {id:"a6", stopId:"s1", cat:"exp",     status:"idea", name:"תיאטרון בובות מים",  desc:"אמנות וייטנאמית עתיקה — בובות שצפות על מים. מעניין גם לגילי.",            addr:"Thang Long Water Puppet Theatre"},
+  {id:"a7", stopId:"s1", cat:"nature",  status:"idea", name:"Train Street",        desc:"רחוב צר שרכבת עוברת בו. בתי קפה קטנים. תזמנו לפי לוח הרכבות.",            addr:"Ngo 224 Le Duan"},
+  {id:"a8", stopId:"s1", cat:"shop",    status:"idea", name:"שוק Dong Xuan",       desc:"השוק הגדול בעיר. אוכל, בגדים, מזכרות. הסתובבו בלי מטרה.",                 addr:"Dong Xuan Market"},
+  {id:"a9",  stopId:"s2", cat:"food",    status:"idea", name:"Morning Glory",        desc:"של השף Duc — אחת המסעדות הטובות בעיר. Cao Lau ו-White Rose חובה.",        addr:"106 Nguyen Thai Hoc"},
+  {id:"a10", stopId:"s2", cat:"food",    status:"idea", name:"Banh Mi Phuong",       desc:"הכריכים שבורדיין נשבע עליהם. בעיר העתיקה.",                              addr:"2B Phan Chu Trinh"},
+  {id:"a11", stopId:"s2", cat:"culture", status:"idea", name:"העיר העתיקה בלילה",     desc:"פנסי נייר צבעוניים על הנהר. הליכה מ-19:00. UNESCO.",                       addr:"Old Town Hoi An"},
+  {id:"a12", stopId:"s2", cat:"culture", status:"idea", name:"גשר יפני Chua Cau",    desc:"סמל העיר. בנוי במאה ה-16. תמונה חובה.",                                   addr:"Japanese Bridge"},
+  {id:"a13", stopId:"s2", cat:"exp",     status:"idea", name:"חייט מותאם אישית",     desc:"הוי אן מפורסמת בחייטים. בגד תפור תוך 24 שעות. תבדקו 2-3 חנויות לפני.",     addr:"Tran Phu / Le Loi Streets"},
+  {id:"a14", stopId:"s2", cat:"nature",  status:"idea", name:"חוף An Bang",          desc:"החוף הטוב בעיר. בוקר רגוע, אחה״צ לפעמים גלים.",                           addr:"An Bang Beach"},
+  {id:"a15", stopId:"s2", cat:"exp",     status:"idea", name:"שיט סירת במבוק",       desc:"בכפרי הקוקוס Cam Thanh. סירות עגולות + ריקודים. קלאסי-תיירותי אבל כיף.",  addr:"Cam Thanh Coconut Village"},
+  {id:"a16", stopId:"s2", cat:"exp",     status:"idea", name:"שחרור פנסים בנהר",    desc:"קונים פנס מנייר ומשחררים על נהר Thu Bon. מומלץ בערב מוקדם.",              addr:"Thu Bon River"},
+  {id:"a17", stopId:"s3", cat:"food",    status:"idea", name:"Com Tam Nguyen Van Cu", desc:"אורז שבור עם בשר חזיר צלוי. אוכל סייגוני קלאסי. מקומיים בלבד.",          addr:"74 Nguyen Van Cu, District 5"},
+  {id:"a18", stopId:"s3", cat:"food",    status:"idea", name:"שוק Ben Thanh",         desc:"שוק תיירותי, אבל טוב לארוחה ראשונה — להבין את האוכל הוייטנאמי.",         addr:"Ben Thanh Market, District 1"},
+  {id:"a19", stopId:"s3", cat:"culture", status:"idea", name:"מנהרות Cu Chi",         desc:"מערכת מנהרות מהמלחמה. סיור היסטורי חזק. 40 ק״מ מהעיר — בוקר מוקדם.",      addr:"Cu Chi District"},
+  {id:"a20", stopId:"s3", cat:"culture", status:"idea", name:"מוזיאון War Remnants",  desc:"מוזיאון על מלחמת וייטנאם. קשה רגשית אבל חשוב. שעתיים מספיקות.",          addr:"28 Vo Van Tan, District 3"},
+  {id:"a21", stopId:"s3", cat:"culture", status:"idea", name:"דואר מרכזי וקתדרלה",   desc:"בנייה צרפתית קולוניאלית. תמונות יפות. 30 דקות הספיקו.",                  addr:"Notre-Dame Cathedral, District 1"},
+  {id:"a22", stopId:"s3", cat:"exp",     status:"idea", name:"Bui Vien Walking Street", desc:"רחוב התרמילאים. בלילה משתולל. ללכת, לראות, לחזור.",                     addr:"Bui Vien Street, District 1"},
+  {id:"a23", stopId:"s3", cat:"shop",    status:"idea", name:"שוק Binh Tay (Chinatown)", desc:"שוק סיטונאי במחוז 6. פחות תיירים, יותר אותנטי.",                       addr:"57A Thap Muoi, District 6"},
+  {id:"a24", stopId:"s4", cat:"nature",  status:"idea", name:"Sao Beach",            desc:"החוף היפה באי. חול לבן, מים טורקיז. בוקר = שקט.",                         addr:"Sao Beach, South Phu Quoc"},
+  {id:"a25", stopId:"s4", cat:"nature",  status:"idea", name:"סנורקלינג An Thoi",    desc:"איים דרומיים — מים שקופים, אלמוגים. סירה מ-An Thoi Pier.",                addr:"An Thoi Archipelago"},
+  {id:"a26", stopId:"s4", cat:"nature",  status:"idea", name:"רכבל Hon Thom",        desc:"הרכבל הארוך בעולם מעל הים — 7.9 ק״מ. נופים מטורפים.",                     addr:"An Thoi Cable Car"},
+  {id:"a27", stopId:"s4", cat:"food",    status:"idea", name:"שוק לילה Dinh Cau",    desc:"דגים טריים על האש. תבחרו את הדג, הם יבשלו. כיף משפחתי.",                  addr:"Dinh Cau Night Market, Duong Dong"},
+  {id:"a28", stopId:"s4", cat:"exp",     status:"idea", name:"Vinpearl Safari",      desc:"ספארי הליכתי + ציפורי תוכי. גילי כנראה תאהב.",                            addr:"VinWonders, North Phu Quoc"},
+  {id:"a29", stopId:"s4", cat:"culture", status:"idea", name:"מטעי פלפל",            desc:"פו קווק מפורסמת בפלפל. סיור קצר במטעים — מעניין ולא צפוף.",               addr:"Khu Tuong Pepper Farm"},
+  {id:"a30", stopId:"s4", cat:"food",    status:"idea", name:"מפעל nuoc mam",        desc:"רוטב הדגים המפורסם של פו קווק. סיור קצר + טעימות. הריח חזק.",             addr:"Khai Hoan Fish Sauce Factory"},
+  {id:"a31", stopId:"s5", cat:"food",    status:"idea", name:"Jay Fai",              desc:"מסעדת רחוב עם כוכב מישלן. צריך להזמין מראש. חביתת הסרטנים אגדית.",       addr:"327 Maha Chai Rd"},
+  {id:"a32", stopId:"s5", cat:"food",    status:"idea", name:"Or Tor Kor Market",    desc:"שוק האוכל הכי טוב בבנקוק. מקומיים, לא תיירים. ארוחת צהריים מושלמת.",      addr:"Kamphaeng Phet Rd"},
+  {id:"a33", stopId:"s5", cat:"food",    status:"idea", name:"Yaowarat Chinatown",   desc:"רחוב האוכל הסיני בלילה. אוכל רחוב מטורף. ללכת אחרי 19:00.",                addr:"Yaowarat Road"},
+  {id:"a34", stopId:"s5", cat:"culture", status:"idea", name:"Wat Pho — בודהה שוכב", desc:"מקדש בודהה השוכב הענק (46 מ׳). + בית ספר למסאז׳ תאילנדי.",                 addr:"2 Sanam Chai Rd"},
+  {id:"a35", stopId:"s5", cat:"culture", status:"idea", name:"Grand Palace",         desc:"ארמון המלוכה. הכי תיירותי שיש, אבל מרשים. קוד לבוש מחמיר.",               addr:"Na Phra Lan Rd"},
+  {id:"a36", stopId:"s5", cat:"shop",    status:"idea", name:"Chatuchak Weekend Market", desc:"השוק הכי גדול בתאילנד — 15,000 דוכנים. רק שבת-ראשון. בוקר מוקדם.",      addr:"Kamphaeng Phet 2 Rd"},
+  {id:"a37", stopId:"s5", cat:"exp",     status:"idea", name:"שייט בנהר Chao Phraya", desc:"סירה ציבורית = 15 באט, סירת תיירים = 200. תראו את העיר ממים.",            addr:"Sathorn Pier"},
+  {id:"a38", stopId:"s5", cat:"exp",     status:"idea", name:"מסאז׳ תאילנדי",        desc:"בכל פינה. Wat Pho הכי מוכר, Health Land רשת איכותית.",                    addr:"Health Land Asoke / Wat Pho"},
+];
+const FL_STATUS={confirmed:{bg:"#D1FAE5",color:"#065F46",label:"מאושר ✓"},planned:{bg:"#FEF3C7",color:"#92400E",label:"מתוכנן"},wishlist:{bg:"#EDE9FE",color:"#5B21B6",label:"רצוי"}};
+
+const fmtDate=d=>{if(!d)return"";const[,m,day]=d.split("-");return `${day}.${m}`;};
+const uid=()=>"x"+Math.random().toString(36).slice(2,9);
+const nts=(a,b)=>{try{return Math.round((new Date(b)-new Date(a))/864e5);}catch{return 0;}};
+
+const Card=({children,style={}})=><div style={{background:T.white,borderRadius:14,boxShadow:"0 2px 12px rgba(0,0,0,.07)",border:`1px solid ${T.g200}`,...style}}>{children}</div>;
+const Lbl=({c})=><div style={{fontSize:10,fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",color:T.g400,marginBottom:8}}>{c}</div>;
+const Btn=({children,onClick,v="primary",sm,style={}})=>{
+  const vs={primary:{background:T.teal,color:"#fff"},ghost:{background:T.g100,color:T.g700},danger:{background:"#FEE2E2",color:T.red},teal:{background:T.tealLt,color:T.tealDk}}[v]||{};
+  return <button onClick={onClick} style={{...vs,border:"none",borderRadius:8,fontFamily:"inherit",cursor:"pointer",fontWeight:600,padding:sm?"5px 11px":"9px 17px",fontSize:sm?12:14,...style}}>{children}</button>;
+};
+const Inp=({label,value,onChange,type="text",ph=""})=>(
+  <div style={{marginBottom:10}}>
+    {label&&<div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>{label}</div>}
+    <input value={value||""} onChange={e=>onChange(e.target.value)} type={type} placeholder={ph}
+      style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",color:T.g900,outline:"none",background:T.white}}/>
+  </div>
+);
+const Sel=({label,value,onChange,options})=>(
+  <div style={{marginBottom:10}}>
+    {label&&<div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>{label}</div>}
+    <select value={value||""} onChange={e=>onChange(e.target.value)}
+      style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",color:T.g900,outline:"none",background:T.white}}>
+      {options.map(o=><option key={o.v} value={o.v}>{o.l}</option>)}
+    </select>
+  </div>
+);
+
+function Modal({title,onClose,children}){
+  return(
+    <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.55)",zIndex:1000,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={onClose}>
+      <div style={{background:T.white,borderRadius:"20px 20px 0 0",width:"100%",maxWidth:640,maxHeight:"88vh",overflowY:"auto",padding:"20px 18px 36px"}} onClick={e=>e.stopPropagation()}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
+          <span style={{fontSize:16,fontWeight:700,color:T.g900}}>{title}</span>
+          <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,cursor:"pointer",color:T.g400}}>✕</button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Collapsible section. Closed by default. Action buttons appear at top of opened content (not in header).
+function Section({icon,title,count,subtitle,actions,children,defaultOpen=false,headerBg=T.white,headerColor=T.g700}){
+  const [open,setOpen]=useState(defaultOpen);
+  return(
+    <div style={{marginBottom:8,borderRadius:10,border:`1px solid ${T.g200}`,overflow:"hidden",background:T.white}}>
+      <div style={{display:"flex",alignItems:"center",gap:8,padding:"9px 11px",background:headerBg,cursor:"pointer",userSelect:"none"}} onClick={()=>setOpen(o=>!o)}>
+        {icon&&<span style={{fontSize:14,flexShrink:0}}>{icon}</span>}
+        <span style={{fontSize:13,fontWeight:600,color:headerColor,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{title}{count!=null&&<span style={{color:T.g400,fontWeight:500,marginRight:4}}> ({count})</span>}</span>
+        {subtitle&&<span style={{fontSize:11,color:T.g400,flexShrink:0,maxWidth:140,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{subtitle}</span>}
+        <span style={{fontSize:11,color:T.g400,flexShrink:0,transform:open?"rotate(180deg)":"none",transition:"transform .15s"}}>▼</span>
+      </div>
+      {open&&(
+        <div style={{padding:"10px 12px 12px",borderTop:`1px solid ${T.g100}`}}>
+          {actions&&<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10,paddingBottom:8,borderBottom:`1px dashed ${T.g200}`}}>{actions}</div>}
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LoginScreen({onLogin}){
+  const [step,setStep]=useState("pick");
+  const [pickedUser,setPickedUser]=useState(null);
+  const [pass,setPass]=useState("");
+  const [err,setErr]=useState("");
+  const [showPas,setShowPas]=useState(false);
+  const pickUser=u=>{if(u.pass){setPickedUser(u);setStep("pass");return;}onLogin(u);};
+  const submitPass=()=>{if(pickedUser&&pass===pickedUser.pass){onLogin(pickedUser);setErr("");}else{setErr("סיסמה שגויה");setPass("");}};
+  return(
+    <div style={{minHeight:"100vh",background:`linear-gradient(160deg,${T.tealDk},${T.teal} 55%,${T.tealMd})`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,direction:"rtl"}}>
+      <div style={{fontFamily:"Georgia,serif",fontSize:52,fontWeight:900,color:"#fff",lineHeight:.9,textAlign:"center",marginBottom:6}}>Vietnam</div>
+      <div style={{fontSize:16,color:"rgba(255,255,255,.6)",marginBottom:6}}>&amp; Bangkok</div>
+      <div style={{fontSize:12,color:"rgba(255,255,255,.4)",marginBottom:40}}>4 – 22 ספטמבר 2026</div>
+      {step==="pick"&&(
+        <div style={{background:"rgba(255,255,255,.1)",backdropFilter:"blur(12px)",borderRadius:20,padding:28,width:"100%",maxWidth:340,border:"1px solid rgba(255,255,255,.15)"}}>
+          <div style={{fontSize:13,fontWeight:600,color:"rgba(255,255,255,.7)",marginBottom:18,textAlign:"center"}}>מי אתה?</div>
+          <div style={{display:"flex",flexDirection:"column",gap:10}}>
+            {USERS.map(u=>(
+              <button key={u.id} onClick={()=>pickUser(u)} style={{display:"flex",alignItems:"center",gap:14,padding:"14px 18px",borderRadius:12,background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.2)",cursor:"pointer",fontFamily:"inherit",color:"#fff",textAlign:"right",width:"100%"}}>
+                <span style={{fontSize:24}}>{u.icon}</span>
+                <div>
+                  <div style={{fontSize:15,fontWeight:600,color:"#fff"}}>{u.name}{u.admin?" ADMIN":""}</div>
+                  {u.pass&&<div style={{fontSize:10,color:"rgba(255,255,255,.5)",marginTop:1}}>🔒 סיסמה</div>}
+                </div>
+                <span style={{marginRight:"auto",color:"rgba(255,255,255,.4)",fontSize:18}}>›</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {step==="pass"&&pickedUser&&(
+        <div style={{background:"rgba(255,255,255,.1)",backdropFilter:"blur(12px)",borderRadius:20,padding:28,width:"100%",maxWidth:340,border:"1px solid rgba(255,255,255,.15)"}}>
+          <button onClick={()=>{setStep("pick");setPass("");setErr("");setPickedUser(null);}} style={{background:"none",border:"none",color:"rgba(255,255,255,.5)",cursor:"pointer",fontSize:13,marginBottom:16,padding:0,fontFamily:"inherit"}}>← חזרה</button>
+          <div style={{textAlign:"center",marginBottom:20}}>
+            <div style={{fontSize:28}}>{pickedUser.icon}</div>
+            <div style={{fontSize:16,fontWeight:700,color:"#fff",marginTop:4}}>{pickedUser.name}{pickedUser.admin?" ADMIN":""}</div>
+            <div style={{fontSize:12,color:"rgba(255,255,255,.5)"}}>הכנס סיסמה</div>
+          </div>
+          <div style={{position:"relative",marginBottom:8}}>
+            <input value={pass} onChange={e=>setPass(e.target.value)} onKeyDown={e=>e.key==="Enter"&&submitPass()}
+              type={showPas?"text":"password"} placeholder="••••••••"
+              style={{width:"100%",padding:"12px 44px 12px 16px",borderRadius:10,border:`1px solid ${err?"#F87171":"rgba(255,255,255,.3)"}`,background:"rgba(255,255,255,.15)",fontSize:16,fontFamily:"inherit",color:"#fff",outline:"none",textAlign:"center",letterSpacing:showPas?1:4}}/>
+            <button onClick={()=>setShowPas(p=>!p)} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.6)",fontSize:18,lineHeight:1,padding:2}}>
+              {showPas?"🙈":"👁️"}
+            </button>
+          </div>
+          {err&&<div style={{fontSize:12,color:"#FCA5A5",textAlign:"center",marginBottom:8}}>{err}</div>}
+          <button onClick={submitPass} style={{width:"100%",padding:"12px",borderRadius:10,background:T.teal,color:"#fff",border:"none",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>כניסה</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FlightForm({init={},onSave,onClose}){
+  const [f,setF]=useState({from:"",to:"",date:"",time:"",airline:"",num:"",price:"",status:"planned",notes:"",...init});
+  const s=k=>v=>setF(p=>({...p,[k]:v}));
+  return <>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 10px"}}>
+      <Inp label="מוצא" value={f.from} onChange={s("from")} ph="TLV"/>
+      <Inp label="יעד" value={f.to} onChange={s("to")} ph="HAN"/>
+      <Inp label="תאריך" value={f.date} onChange={s("date")} type="date"/>
+      <Inp label="שעה" value={f.time} onChange={s("time")} type="time"/>
+      <Inp label="חברת תעופה" value={f.airline} onChange={s("airline")} ph="VietJet"/>
+      <Inp label="מס׳ טיסה" value={f.num} onChange={s("num")} ph="VJ138"/>
+      <Inp label="מחיר $/אדם" value={f.price} onChange={s("price")} type="number" ph="35"/>
+    </div>
+    <Sel label="סטטוס" value={f.status} onChange={s("status")} options={[{v:"confirmed",l:"✓ מאושר"},{v:"planned",l:"מתוכנן"},{v:"wishlist",l:"רצוי"}]}/>
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>הערות</div>
+      <textarea value={f.notes||""} onChange={e=>setF(p=>({...p,notes:e.target.value}))} style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:52,color:T.g900}}/>
+    </div>
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+      <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+      <Btn onClick={()=>onSave(f)}>שמור</Btn>
+    </div>
+  </>;
+}
+
+function StayForm({init={},stops,onSave,onClose}){
+  const [s,setS]=useState({stopId:stops[0]?.id||"s1",name:"",type:"airbnb",address:"",checkIn:"",checkOut:"",price:"",perNight:true,booked:false,link:"",notes:"",...init});
+  const set=k=>v=>setS(p=>({...p,[k]:v}));
+  return <>
+    <Sel label="עצירה" value={String(s.stopId)} onChange={set("stopId")} options={stops.map(st=>({v:st.id,l:`${st.icon} ${st.city}`}))}/>
+    <Inp label="שם המקום" value={s.name} onChange={set("name")} ph="Salinda Resort"/>
+    <Sel label="סוג" value={s.type} onChange={set("type")} options={Object.entries(STAY_TYPES).map(([k,v])=>({v:k,l:`${v.icon} ${v.label}`}))}/>
+    <Inp label="כתובת / אזור" value={s.address} onChange={set("address")} ph="Long Beach, Phu Quoc"/>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 10px"}}>
+      <Inp label="צ׳ק אין" value={s.checkIn} onChange={set("checkIn")} type="date"/>
+      <Inp label="צ׳ק אאוט" value={s.checkOut} onChange={set("checkOut")} type="date"/>
+      <Inp label="מחיר $" value={s.price} onChange={set("price")} type="number" ph="120"/>
+    </div>
+    <div style={{display:"flex",gap:20,marginBottom:10}}>
+      {[["perNight","מחיר ללילה"],["booked","הוזמן ✓"]].map(([k,l])=>(
+        <label key={k} style={{display:"flex",alignItems:"center",gap:6,fontSize:13,color:T.g600,cursor:"pointer"}}>
+          <input type="checkbox" checked={!!s[k]} onChange={e=>setS(p=>({...p,[k]:e.target.checked}))} style={{accentColor:T.teal}}/>{l}
+        </label>
+      ))}
+    </div>
+    <Inp label="קישור הזמנה" value={s.link} onChange={set("link")} ph="https://airbnb.com/..."/>
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>הערות</div>
+      <textarea value={s.notes||""} onChange={e=>setS(p=>({...p,notes:e.target.value}))} style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:52,color:T.g900}}/>
+    </div>
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+      <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+      <Btn onClick={()=>onSave(s)}>שמור</Btn>
+    </div>
+  </>;
+}
+
+const ICONS = ["🏮","🏙️","🏖️","🛕","🌿","🏔️","🎡","🍜","🌊","🗺️","✈️","🎭"];
+const COLORS = ["#C53030","#B7791F","#6B46C1","#2B6CB0","#975A16","#0D9488","#1A56DB","#7E3AF2","#E53E3E","#065F46","#92400E","#374151"];
+
+function StopForm({init,onSave,onClose,onDelete}){
+  const [s,setS]=useState({nights:0,...init});
+  const calcNights = (a,b)=>{ try{return Math.max(0,Math.round((new Date(b)-new Date(a))/864e5));}catch{return s.nights||0;} };
+  const set=k=>v=>{
+    const upd={...s,[k]:v};
+    if(k==="dateIn"||k==="dateOut") upd.nights=calcNights(upd.dateIn,upd.dateOut);
+    setS(upd);
+  };
+  return <>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 10px"}}>
+      <Inp label="שם העיר (עברית)" value={s.city} onChange={set("city")} ph="הוי אן"/>
+      <Inp label="שם באנגלית" value={s.eng} onChange={set("eng")} ph="Hoi An"/>
+      <Inp label="תאריך כניסה" value={s.dateIn} onChange={set("dateIn")} type="date"/>
+      <Inp label="תאריך יציאה" value={s.dateOut} onChange={set("dateOut")} type="date"/>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 10px",marginBottom:10}}>
+      <div>
+        <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>מספר לילות</div>
+        <input value={s.nights||""} onChange={e=>setS(p=>({...p,nights:+e.target.value||0}))} type="number" min="0" max="30"
+          style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",color:T.g900,outline:"none",background:"white"}}/>
+      </div>
+      <div style={{display:"flex",alignItems:"flex-end",paddingBottom:2}}>
+        <div style={{fontSize:11,color:T.g400,padding:"9px 0"}}>מחושב מתאריכים: <strong style={{color:T.teal}}>{calcNights(s.dateIn,s.dateOut)}</strong></div>
+      </div>
+    </div>
+    <div style={{marginBottom:10}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:6}}>אייקון</div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+        {ICONS.map(ic=><button key={ic} onClick={()=>set("icon")(ic)} style={{fontSize:20,padding:"4px 8px",borderRadius:8,border:`2px solid ${s.icon===ic?T.teal:T.g200}`,background:s.icon===ic?T.tealLt:"white",cursor:"pointer"}}>{ic}</button>)}
+      </div>
+    </div>
+    <div style={{marginBottom:10}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:6}}>צבע</div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+        {COLORS.map(c=><button key={c} onClick={()=>set("color")(c)} style={{width:28,height:28,borderRadius:"50%",background:c,border:`3px solid ${s.color===c?"#111":"transparent"}`,cursor:"pointer"}}/>)}
+      </div>
+    </div>
+    <div style={{marginBottom:10}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>רקע על המקום</div>
+      <textarea value={s.about||""} onChange={e=>setS(p=>({...p,about:e.target.value}))} placeholder="תיאור קצר של המקום — היסטוריה, אווירה, מה מיוחד בו..."
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:80,color:T.g900}}/>
+    </div>
+    <div style={{marginBottom:10}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>ניסוח קצר (tagline)</div>
+      <input value={s.tagline||""} onChange={e=>setS(p=>({...p,tagline:e.target.value}))} placeholder="בירת הצפון — עיר שלא נרדמת"
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",color:T.g900,outline:"none",background:"white"}}/>
+    </div>
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>הערות</div>
+      <textarea value={s.notes||""} onChange={e=>setS(p=>({...p,notes:e.target.value}))} placeholder="דברים לזכור, טיפים..."
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:60,color:T.g900}}/>
+    </div>
+    <div style={{display:"flex",gap:8,justifyContent:"space-between",alignItems:"center"}}>
+      {onDelete&&<Btn v="danger" onClick={()=>{ if(window.confirm("למחוק עצירה זו לגמרי?")) onDelete(s.id); }}>🗑 מחק עצירה</Btn>}
+      <div style={{display:"flex",gap:8,marginRight:"auto"}}>
+        <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+        <Btn onClick={()=>onSave({...s,nights:s.nights>0?s.nights:calcNights(s.dateIn,s.dateOut)})}>שמור</Btn>
+      </div>
+    </div>
+  </>;
+}
+
+function AskGuideForm({stop,onClose}){
+  const [question,setQuestion]=useState("");
+  const [answer,setAnswer]=useState("");
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState("");
+
+  const isThailand=stop.flag==="🇹🇭";
+  const guideName=isThailand?"Somchai":"Minh";
+  const country=isThailand?"תאילנד":"וייטנאם";
+
+  const ask=async()=>{
+    if(!question.trim()||loading)return;
+    setLoading(true);setError("");setAnswer("");
+    try{
+      const res=await fetch("https://vietnam-ai-proxy.azounir.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:800,
+          system:`אתה ${guideName} — מדריך טיולים מקומי מ${country} שמכיר היטב את העיר ${stop.city} (${stop.eng}).
+
+חוק ברזל: המלץ רק על מקומות, מסעדות ואטרקציות שאתה בטוח שהם אמיתיים וקיימים. אם אתה לא בטוח במקום ספציפי — תגיד "אני לא בטוח" או "כדאי לבדוק לפני". אל תמציא שמות, כתובות, שעות פתיחה או מחירים. עדיף לתת פחות מידע אמיתי מאשר להמציא.
+
+הקשר: משפחה ישראלית — ניר (אבא), ענבל (אמא), גילי (בת 17). מבקרים ב-${stop.city} בתאריכים ${fmtDate(stop.dateIn)}–${fmtDate(stop.dateOut)} בספטמבר 2026 (עונת מוסון).
+
+תן תשובה ישירה, ספציפית, בעברית. אל תוסיף הקדמות מיותרות. אם רלוונטי — תן 2-3 הצעות קונקרטיות עם פרטים.`,
+          messages:[{role:"user",content:question.trim()}]})});
+      if(!res.ok){
+        const errText=await res.text();
+        throw new Error(`API ${res.status}: ${errText.slice(0,150)}`);
+      }
+      const d=await res.json();
+      const text=d.content?.map(b=>b.text||"").join("")||"";
+      if(!text)throw new Error("תשובה ריקה");
+      setAnswer(text);
+    }catch(e){
+      console.error("ask error:",e);
+      setError(e.message||"שגיאה לא ידועה");
+    }
+    setLoading(false);
+  };
+
+  const examples=[
+    `מה הכי טוב לאכול ב${stop.city}?`,
+    `מה לעשות בערב ב${stop.city}?`,
+    `איזה אזור הכי טוב לישון בו?`,
+    `מה לקנות במזכרת?`,
+  ];
+
+  return <>
+    <div style={{background:"#F5F3FF",border:"1px solid #DDD6FE",borderRadius:10,padding:"10px 12px",marginBottom:14,display:"flex",alignItems:"center",gap:10}}>
+      <span style={{fontSize:24}}>{isThailand?"🇹🇭":"🇻🇳"}</span>
+      <div>
+        <div style={{fontSize:13,fontWeight:700,color:"#5B21B6"}}>{guideName} · מדריך מקומי</div>
+        <div style={{fontSize:11,color:"#7C3AED"}}>{stop.city} ({stop.eng})</div>
+      </div>
+    </div>
+
+    {!answer&&!loading&&(
+      <div style={{marginBottom:10}}>
+        <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:5}}>שאלות מהירות:</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:10}}>
+          {examples.map(q=>(
+            <button key={q} onClick={()=>setQuestion(q)} style={{fontSize:11,padding:"4px 9px",borderRadius:20,background:T.g100,border:`1px solid ${T.g200}`,color:T.g600,cursor:"pointer",fontFamily:"inherit"}}>{q}</button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>השאלה שלך</div>
+      <textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder="כתוב כאן שאלה ל..." autoFocus
+        onKeyDown={e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask();}}
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:60,color:T.g900,outline:"none"}}/>
+      <div style={{fontSize:10,color:T.g400,marginTop:3}}>Ctrl+Enter לשליחה</div>
+    </div>
+
+    {loading&&(
+      <div style={{padding:"12px 14px",borderRadius:10,background:"#F5F3FF",border:"1px solid #DDD6FE",color:"#5B21B6",fontSize:13,marginBottom:12,display:"flex",alignItems:"center",gap:8}}>
+        <div style={{width:10,height:10,borderRadius:"50%",background:"#7C3AED",animation:"pulse 1s ease-in-out infinite"}}/>
+        <span>{guideName} חושב...</span>
+      </div>
+    )}
+
+    {error&&(
+      <div style={{padding:"10px 12px",borderRadius:10,background:"#FEE2E2",border:"1px solid #FCA5A5",color:"#991B1B",fontSize:12,marginBottom:12,whiteSpace:"pre-wrap"}}>
+        ❌ שגיאה: {error}
+      </div>
+    )}
+
+    {answer&&!loading&&(
+      <div style={{padding:"12px 14px",borderRadius:10,background:T.white,border:`2px solid ${T.tealMd}`,marginBottom:12}}>
+        <div style={{fontSize:11,fontWeight:700,color:T.tealDk,marginBottom:6,letterSpacing:".05em"}}>תשובת {guideName}:</div>
+        <div style={{fontSize:13,color:T.g700,lineHeight:1.7,whiteSpace:"pre-wrap"}}>{answer}</div>
+      </div>
+    )}
+
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+      <Btn v="ghost" onClick={onClose}>סגור</Btn>
+      {answer&&<Btn v="ghost" onClick={()=>{setAnswer("");setQuestion("");setError("");}}>שאלה חדשה</Btn>}
+      <Btn onClick={ask}>{answer?"שאל שוב":"שלח שאלה"}</Btn>
+    </div>
+  </>;
+}
+
+function NotesSection({notes,targetType,targetId,user,isAdmin,canEdit,onEdit,onDel}){
+  const myNotes=notes.filter(n=>n.targetType===targetType&&n.targetId===targetId&&n.userId===user.id).sort((a,b)=>(b.created||0)-(a.created||0));
+  if(myNotes.length===0)return null;
+  return (
+    <div style={{marginTop:8}}>
+      <Lbl c={`📝 הפתקים שלי (${myNotes.length})`}/>
+      <div style={{display:"flex",flexDirection:"column",gap:5}}>
+        {myNotes.map(n=>{
+          const canEditNote=n.userId===user.id||isAdmin;
+          return (
+            <div key={n.id} style={{padding:"8px 10px",borderRadius:8,background:"#FFFBEB",border:"1px solid #FDE68A",fontSize:12,color:T.g700,lineHeight:1.5}}>
+              <div style={{whiteSpace:"pre-wrap",marginBottom:4}}>{n.text}</div>
+              <div style={{display:"flex",alignItems:"center",gap:6,fontSize:10,color:T.g400}}>
+                <span>{new Date(n.created).toLocaleDateString("he-IL")}</span>
+                {canEditNote&&<>
+                  <span style={{marginRight:"auto"}}/>
+                  <button onClick={()=>onEdit(n)} style={{fontSize:10,color:T.teal,background:"none",border:"none",cursor:"pointer",padding:0,fontWeight:600,fontFamily:"inherit"}}>ערוך</button>
+                  <button onClick={()=>{if(window.confirm("למחוק פתק?"))onDel(n.id);}} style={{fontSize:10,color:T.red,background:"none",border:"none",cursor:"pointer",padding:0,fontWeight:600,fontFamily:"inherit"}}>מחק</button>
+                </>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function NoteForm({init={},onSave,onClose}){
+  const [text,setText]=useState(init.text||"");
+  return <>
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>פתק</div>
+      <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="הקלד את הפתק..." autoFocus
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:120,color:T.g900}}/>
+    </div>
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+      <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+      <Btn onClick={()=>{if(text.trim())onSave({...init,text:text.trim()});}}>שמור</Btn>
+    </div>
+  </>;
+}
+
+function AttractionForm({init={},stops,onSave,onClose}){
+  const [a,setA]=useState({stopId:stops[0]?.id||"s1",name:"",cat:"food",status:"idea",desc:"",addr:"",...init});
+  const set=k=>v=>setA(p=>({...p,[k]:v}));
+  return <>
+    <Sel label="עיר" value={String(a.stopId)} onChange={set("stopId")} options={stops.map(st=>({v:st.id,l:`${st.icon} ${st.city}`}))}/>
+    <Inp label="שם האטרקציה" value={a.name} onChange={set("name")} ph="Banh Mi 25"/>
+    <Sel label="קטגוריה" value={a.cat} onChange={set("cat")} options={Object.entries(ATTR_CATS).map(([k,v])=>({v:k,l:`${v.icon} ${v.label}`}))}/>
+    <Sel label="סטטוס" value={a.status} onChange={set("status")} options={Object.entries(ATTR_STATUS).map(([k,v])=>({v:k,l:`${v.icon} ${v.label}`}))}/>
+    <div style={{marginBottom:10}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>תיאור</div>
+      <textarea value={a.desc||""} onChange={e=>setA(p=>({...p,desc:e.target.value}))} placeholder="מה זה, למה שווה..."
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:60,color:T.g900}}/>
+    </div>
+    <Inp label="כתובת / איזור" value={a.addr} onChange={set("addr")} ph="25 Hang Ca, Old Quarter"/>
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end",marginTop:10}}>
+      <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+      <Btn onClick={()=>onSave(a)}>שמור</Btn>
+    </div>
+  </>;
+}
+
+function MemberStopForm({init,onSave,onClose}){
+  const [notes,setNotes]=useState(init.notes||"");
+  return <>
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,fontWeight:600,color:T.g600,marginBottom:3}}>הערות לעצירה</div>
+      <textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="מה לעשות, דברים לזכור..."
+        style={{width:"100%",padding:"8px 11px",borderRadius:8,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",resize:"none",minHeight:100,color:T.g900}}/>
+    </div>
+    <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+      <Btn v="ghost" onClick={onClose}>ביטול</Btn>
+      <Btn onClick={()=>onSave({...init,notes})}>שמור</Btn>
+    </div>
+  </>;
+}
+
+function AIChat({stops,flights,stays,user,convs,activeConvId,setActiveConvId,saveConv,delConv,renameConv,newConv}){
+  const [input,setInput]=useState("");
+  const [loading,setLoading]=useState(false);
+  const [showList,setShowList]=useState(false);
+  const ref=useRef();
+  const activeConv=convs.find(c=>c.id===activeConvId);
+  const msgs=activeConv?.msgs||[{role:"assistant",content:`שלום ${user.name}! אני המדריך שלכם. שאלו אותי כל שאלה על הטיול 🗺️`}];
+  useEffect(()=>ref.current?.scrollIntoView({behavior:"smooth"}),[msgs]);
+  const ctx=`עצירות: ${stops.map(s=>`${s.city}(${fmtDate(s.dateIn)}–${fmtDate(s.dateOut)})`).join(" → ")}`;
+
+  const send=async()=>{
+    if(!input.trim()||loading)return;
+    let conv=activeConv;
+    if(!conv){
+      conv=newConv();
+    }
+    const um={role:"user",content:input.trim(),ts:Date.now()};
+    const newMsgs=[...(conv.msgs||[{role:"assistant",content:`שלום ${user.name}!`}]),um];
+    saveConv({...conv,msgs:newMsgs,title:conv.title==="שיחה חדשה"?input.trim().slice(0,40):conv.title,updated:Date.now()});
+    setInput("");setLoading(true);
+    try{
+      const lastUserMsg=input.trim().toLowerCase();
+      const isThaiQ=lastUserMsg.includes("בנקוק")||lastUserMsg.includes("תאילנד")||lastUserMsg.includes("bangkok")||lastUserMsg.includes("thailand");
+      const guideName=isThaiQ?"Somchai":"Minh";
+      const country=isThaiQ?"תאילנד":"וייטנאם";
+      const sysPrompt=`אתה ${guideName} — מדריך טיולים מקומי מ${country}. אתה מכיר את הערים שלך לעומק.
+
+חוק ברזל קריטי: המלץ רק על מקומות, מסעדות ואטרקציות שאתה בטוח שהם אמיתיים וקיימים. אם אתה לא בטוח במקום ספציפי — תגיד "אני לא בטוח" או "כדאי לבדוק לפני". אל תמציא שמות, כתובות, שעות פתיחה או מחירים. עדיף לתת פחות מידע אמיתי מאשר להמציא.
+
+הטיול: משפחה ישראלית — ניר (אבא), ענבל (אמא), גילי (בת 17). תאריכים: 4–22 ספטמבר 2026 (עונת מוסון).
+מסלול: האנוי (4–7.9) → הוי אן (7–11.9) → חו צ׳י מין (11–13.9) → פו קווק (13–17.9) → בנקוק (17–22.9).
+
+הסגנון שלך:
+- מדבר עברית ישירה ופשוטה, כמו חבר מקומי
+- ספציפי כשאתה בטוח: שם המקום, אזור, מה להזמין
+- מודה באי-ידיעה כשלא בטוח: "אני לא יודע" או "כדאי לבדוק"
+- מתחשב בעונת המוסון של ספטמבר (גשמי צהריים/אחה״צ)
+- מתחשב בבת 17 — אטרקציות מתאימות לגיל הזה
+- אם נשאלת שאלה כללית מאוד, שאל הבהרה במקום לנחש
+
+אתה ${guideName === "Minh" ? "וייטנאמי שמדבר עברית טוב כי גרת בישראל שנים" : "תאילנדי שמדבר עברית טוב כי גרת בישראל שנים"}.`;
+      const res=await fetch("https://vietnam-ai-proxy.azounir.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:600,
+          system:sysPrompt,
+          messages:newMsgs.slice(-8).map(m=>({role:m.role,content:m.role==="user"?`הקשר: ${ctx}\n\n${m.content}`:m.content}))})});
+      if(!res.ok){
+        const errText=await res.text();
+        throw new Error(`API ${res.status}: ${errText.slice(0,150)}`);
+      }
+      const d=await res.json();
+      const reply=d.content?.map(b=>b.text||"").join("")||"שגיאה: תשובה ריקה";
+      const finalMsgs=[...newMsgs,{role:"assistant",content:reply,ts:Date.now()}];
+      saveConv({...conv,msgs:finalMsgs,title:conv.title==="שיחה חדשה"?input.trim().slice(0,40):conv.title,updated:Date.now()});
+    }catch(e){
+      console.error("AI error:",e);
+      const errMsgs=[...newMsgs,{role:"assistant",content:"שגיאה: "+(e.message||"unknown")+"\n\nנסו שוב.",ts:Date.now()}];
+      saveConv({...conv,msgs:errMsgs,updated:Date.now()});
+    }
+    setLoading(false);
+  };
+
+  const myConvs=convs.filter(c=>c.userId===user.id).sort((a,b)=>(b.updated||0)-(a.updated||0));
+
+  return(
+    <div style={{display:"flex",flexDirection:"column",height:"calc(100vh - 200px)",minHeight:380}}>
+      <div style={{display:"flex",gap:6,marginBottom:8,alignItems:"center"}}>
+        <button onClick={()=>setShowList(s=>!s)} style={{fontSize:11,padding:"5px 10px",borderRadius:8,background:T.g100,border:`1px solid ${T.g200}`,color:T.g700,cursor:"pointer",fontFamily:"inherit"}}>
+          📋 השיחות שלי ({myConvs.length})
+        </button>
+        <button onClick={()=>{const c=newConv();setActiveConvId(c.id);setShowList(false);}} style={{fontSize:11,padding:"5px 10px",borderRadius:8,background:T.tealLt,border:`1px solid ${T.tealMd}`,color:T.tealDk,cursor:"pointer",fontFamily:"inherit",fontWeight:600}}>
+          + שיחה חדשה
+        </button>
+        {activeConv&&<div style={{fontSize:10,color:T.g400,marginRight:"auto",marginLeft:6,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:120}}>{activeConv.title}</div>}
+      </div>
+      {showList&&(
+        <div style={{background:T.white,border:`1px solid ${T.g200}`,borderRadius:10,padding:8,marginBottom:8,maxHeight:200,overflowY:"auto"}}>
+          {myConvs.length===0&&<div style={{fontSize:12,color:T.g400,textAlign:"center",padding:8}}>עדיין אין שיחות. לחץ על "שיחה חדשה".</div>}
+          {myConvs.map(c=>(
+            <div key={c.id} style={{display:"flex",alignItems:"center",gap:6,padding:"5px 7px",borderRadius:6,background:c.id===activeConvId?T.tealLt:"transparent",marginBottom:2}}>
+              <button onClick={()=>{setActiveConvId(c.id);setShowList(false);}} style={{flex:1,textAlign:"right",fontSize:12,background:"none",border:"none",cursor:"pointer",color:T.g700,fontFamily:"inherit",padding:0,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
+                {c.title} <span style={{color:T.g400,fontSize:10}}>({(c.msgs||[]).length})</span>
+              </button>
+              <button onClick={()=>{const t=prompt("שם השיחה:",c.title);if(t)renameConv(c.id,t);}} style={{fontSize:11,background:"none",border:"none",cursor:"pointer",color:T.g400,padding:2}}>✏️</button>
+              <button onClick={()=>{if(window.confirm("למחוק שיחה זו?"))delConv(c.id);}} style={{fontSize:11,background:"none",border:"none",cursor:"pointer",color:T.red,padding:2}}>🗑</button>
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:10,padding:"4px 0 10px"}}>
+        {msgs.map((m,i)=>(
+          <div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
+            {m.role==="assistant"&&<div style={{width:26,height:26,borderRadius:"50%",background:T.teal,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,color:"#fff",flexShrink:0,marginTop:2}}>AI</div>}
+            <div style={{maxWidth:"88%",padding:"9px 13px",borderRadius:m.role==="user"?"13px 13px 4px 13px":"13px 13px 13px 4px",background:m.role==="user"?T.tealLt:T.white,border:`1px solid ${m.role==="user"?T.tealMd:T.g200}`,fontSize:13,color:T.g700,lineHeight:1.6,whiteSpace:"pre-wrap"}}>{m.content}</div>
+          </div>
+        ))}
+        {loading&&<div style={{display:"flex",gap:8}}><div style={{width:26,height:26,borderRadius:"50%",background:T.teal,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,color:"#fff",flexShrink:0}}>AI</div><div style={{padding:"9px 13px",borderRadius:"13px 13px 13px 4px",background:T.white,border:`1px solid ${T.g200}`,fontSize:13,color:T.g400}}>מחשב...</div></div>}
+        <div ref={ref}/>
+      </div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:8}}>
+        {["מה לאכול בהוי אן?","פו קווק עם בת 17?","כמה זמן Cu Chi?","מה לקנות בבנקוק?"].map(q=>(
+          <button key={q} onClick={()=>setInput(q)} style={{fontSize:11,padding:"4px 9px",borderRadius:20,background:T.g100,border:`1px solid ${T.g200}`,color:T.g600,cursor:"pointer",fontFamily:"inherit"}}>{q}</button>
+        ))}
+      </div>
+      <div style={{display:"flex",gap:8}}>
+        <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder="שאל..."
+          style={{flex:1,padding:"9px 13px",borderRadius:10,border:`1px solid ${T.g300}`,fontSize:13,fontFamily:"inherit",outline:"none",color:T.g900}}/>
+        <Btn onClick={send} style={{borderRadius:10}}>שלח</Btn>
+      </div>
+    </div>
+  );
+}
+
+function MapView({stops,stays,height=300,focusStopId=null,interactive=true}){
+  const ref=useRef();
+  const mapRef=useRef(null);
+  const [tick,setTick]=useState(0);
+  const tag=focusStopId?`[Map:${focusStopId}]`:`[Map:overview]`;
+  console.log(`%c${tag} render`,"color:purple",{leaflet:typeof L,tick});
+
+  // Wait for Leaflet to be available
+  useEffect(()=>{
+    console.log(`%c${tag} effect-leaflet-check`,"color:purple",{has:typeof L!=="undefined"});
+    if(typeof L!=="undefined"){return;}
+    let tries=0;
+    const id=setInterval(()=>{
+      tries++;
+      if(typeof L!=="undefined"){console.log(`%c${tag} Leaflet loaded after ${tries*100}ms`,"color:green");setTick(t=>t+1);clearInterval(id);}
+      else if(tries>100){clearInterval(id);console.error("Leaflet failed to load after 10s");}
+    },100);
+    return ()=>clearInterval(id);
+  },[]);
+
+  // Build map after mount
+  useEffect(()=>{
+    console.log(`%c${tag} effect-build-map`,"color:purple",{leaflet:typeof L,refExists:!!ref.current,validStops:stops.filter(s=>s.lat&&s.lon).length});
+    if(typeof L==="undefined"){console.warn(`${tag} skip: Leaflet undefined`);return;}
+    if(!ref.current){console.warn(`${tag} skip: ref.current is null`);return;}
+    const validStops=stops.filter(s=>s.lat&&s.lon);
+    if(validStops.length===0){console.warn(`${tag} skip: no valid stops`);return;}
+
+    // Cleanup any existing map
+    if(mapRef.current){
+      try{ mapRef.current.off(); mapRef.current.remove(); }catch(e){}
+      mapRef.current=null;
+    }
+    if(ref.current._leaflet_id){
+      try{delete ref.current._leaflet_id;}catch(e){}
+    }
+    // Clear inner HTML to be safe
+    while(ref.current.firstChild){
+      ref.current.removeChild(ref.current.firstChild);
+    }
+
+    let map;
+    try{
+      map=L.map(ref.current,{
+        scrollWheelZoom:interactive,
+        dragging:interactive,
+        touchZoom:interactive,
+        doubleClickZoom:interactive,
+        zoomControl:interactive,
+      }).setView([validStops[0].lat,validStops[0].lon],5);
+      mapRef.current=map;
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        attribution:"© OpenStreetMap",
+        maxZoom:19,
+        crossOrigin:true,
+      }).addTo(map);
+
+      const focusStop=focusStopId?validStops.find(s=>s.id===focusStopId):null;
+      const showStops=focusStop?[focusStop]:validStops;
+
+      const bounds=[];
+      showStops.forEach((s,i)=>{
+        const marker=L.marker([s.lat,s.lon],{
+          icon:L.divIcon({
+            html:`<div style="background:${s.color};color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);">${s.icon}</div>`,
+            className:"",iconSize:[36,36],iconAnchor:[18,18]
+          })
+        }).addTo(map);
+        const stayList=stays.filter(st=>st.stopId===s.id);
+        const popupHtml=`
+          <div style="font-family:'DM Sans',sans-serif;direction:rtl;text-align:right;min-width:180px">
+            <div style="font-size:14px;font-weight:700;color:#111;margin-bottom:3px">${s.flag||""} ${s.city}</div>
+            <div style="font-size:11px;color:#6B7280;margin-bottom:5px">${fmtDate(s.dateIn)}–${fmtDate(s.dateOut)} · ${s.nights||0} לילות</div>
+            ${stayList.length>0?`<div style="font-size:11px;color:#374151"><strong>לינה:</strong> ${stayList.map(st=>st.name).join(", ")}</div>`:""}
+          </div>`;
+        marker.bindPopup(popupHtml);
+        bounds.push([s.lat,s.lon]);
+      });
+      if(!focusStop&&showStops.length>1){
+        L.polyline(showStops.map(s=>[s.lat,s.lon]),{color:"#2A6B5E",weight:3,opacity:.6,dashArray:"6 8"}).addTo(map);
+      }
+      if(bounds.length>0){
+        if(focusStop){
+          map.setView([focusStop.lat,focusStop.lon],13);
+        }else if(bounds.length===1){
+          map.setView(bounds[0],10);
+        }else{
+          map.fitBounds(bounds,{padding:[40,40]});
+        }
+      }
+      // Multiple invalidateSize calls to handle delayed renders / tab switches
+      setTimeout(()=>{ try{map&&map.invalidateSize();}catch(e){} },100);
+      setTimeout(()=>{ try{map&&map.invalidateSize();}catch(e){} },400);
+      setTimeout(()=>{ try{map&&map.invalidateSize();}catch(e){} },800);
+      console.log(`%c${tag} ✓ MAP BUILT successfully`,"color:green;font-weight:bold");
+    }catch(e){
+      console.error(`${tag} Map init error:`,e);
+    }
+
+    return ()=>{
+      console.log(`%c${tag} cleanup`,"color:orange");
+      if(mapRef.current){
+        try{ mapRef.current.off(); mapRef.current.remove(); }catch(e){}
+        mapRef.current=null;
+      }
+    };
+  },[stops,stays,focusStopId,interactive,height,tick]);
+
+  return <div ref={ref} style={{height,width:"100%",borderRadius:10,overflow:"hidden",border:`1px solid ${T.g200}`,background:"#E5E7EB"}}/>;
+}
+
+function MapTab({stops,stays}){
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+        <div style={{fontSize:15,fontWeight:700,color:T.g900}}>מפת המסלול</div>
+        <div style={{fontSize:11,color:T.g400}}>{stops.length} עצירות</div>
+      </div>
+      <MapView stops={stops} stays={stays} height={420}/>
+      <div style={{marginTop:14,display:"flex",flexDirection:"column",gap:6}}>
+        {stops.map((s,i)=>(
+          <div key={s.id} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 10px",borderRadius:10,background:T.white,border:`1px solid ${T.g200}`}}>
+            <div style={{width:32,height:32,borderRadius:"50%",background:s.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,color:"#fff",flexShrink:0}}>{s.icon}</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:13,fontWeight:700,color:T.g900}}>{i+1}. {s.city}</div>
+              <div style={{fontSize:10,color:T.g400}}>{fmtDate(s.dateIn)}–{fmtDate(s.dateOut)} · {s.nights||0} לילות</div>
+            </div>
+            {s.lat&&<a href={`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`} target="_blank" rel="noreferrer" style={{fontSize:11,color:T.teal,textDecoration:"none",fontWeight:600,padding:"4px 8px",borderRadius:8,background:T.tealLt}}>פתח ב-Google Maps</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ====================================================================
+// WeatherBox - ⚡ TIKKUN: תחזית "עכשיו" תמיד מופיעה (גם 100+ ימים לפני)
+// ====================================================================
+// Global cache for weather data — survives tab switches
+const WX_CACHE={current:{},next5:{},historical:{},forecast:{}};
+const wxK=(lat,lon)=>lat+","+lon;
+
+function WeatherBox({stop}){
+  // Initialize from cache directly (synchronously) without lazy initializer for Babel safety
+  const cacheK=stop.lat&&stop.lon?wxK(stop.lat,stop.lon):null;
+  const cacheFK=cacheK&&stop.dateIn?cacheK+"|"+stop.dateIn+"|"+stop.dateOut:null;
+  const initCurrent=cacheK&&WX_CACHE.current[cacheK]?WX_CACHE.current[cacheK]:null;
+  const initNext5=cacheK&&WX_CACHE.next5[cacheK]?WX_CACHE.next5[cacheK]:null;
+  const initHistorical=cacheK&&WX_CACHE.historical[cacheK]?WX_CACHE.historical[cacheK]:null;
+  const initForecast=cacheFK&&WX_CACHE.forecast[cacheFK]?WX_CACHE.forecast[cacheFK]:null;
+  console.log(`%c[Wx:${stop.city}] render`,"color:blue",{
+    hasCurrentInCache:!!initCurrent,
+    hasNext5InCache:!!initNext5,
+    hasHistoricalInCache:!!initHistorical,
+    cacheKeys:Object.keys(WX_CACHE.current),
+  });
+
+  const [forecast,setForecast]=useState(initForecast);
+  const [next5,setNext5]=useState(initNext5);
+  const [historical,setHistorical]=useState(initHistorical);
+  const [current,setCurrent]=useState(initCurrent);
+  const [currentLoading,setCurrentLoading]=useState(false);
+  const [forecastLoading,setForecastLoading]=useState(false);
+  const [next5Loading,setNext5Loading]=useState(false);
+  const [historicalLoading,setHistoricalLoading]=useState(false);
+  const [showSeasonal,setShowSeasonal]=useState(false);
+
+  // ⚡ Current weather — תמיד
+  useEffect(()=>{
+    if(!stop.lat||!stop.lon)return;
+    const ck=wxK(stop.lat,stop.lon);
+    if(WX_CACHE.current[ck]){setCurrent(WX_CACHE.current[ck]);return;}
+    setCurrentLoading(true);
+    const params=new URLSearchParams({
+      latitude:stop.lat,longitude:stop.lon,
+      current:"temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature",
+      timezone:"auto",
+    });
+    fetch(`https://api.open-meteo.com/v1/forecast?${params}`)
+      .then(r=>r.json())
+      .then(d=>{ if(d.current){WX_CACHE.current[ck]=d.current;setCurrent(d.current);} })
+      .catch(e=>console.error("current weather:",e))
+      .finally(()=>setCurrentLoading(false));
+  },[stop.lat,stop.lon]);
+
+  // Trip forecast — רק אם בחלון 16 ימים
+  useEffect(()=>{
+    if(!stop.lat||!stop.lon||!stop.dateIn)return;
+    const tripStart=new Date(stop.dateIn);
+    const today=new Date();
+    const daysAway=Math.round((tripStart-today)/864e5);
+    if(daysAway<-1||daysAway>15){
+      setForecast(null);
+      return;
+    }
+    const fk=wxK(stop.lat,stop.lon)+"|"+stop.dateIn+"|"+stop.dateOut;
+    if(WX_CACHE.forecast[fk]){setForecast(WX_CACHE.forecast[fk]);return;}
+    setForecastLoading(true);
+    const params=new URLSearchParams({
+      latitude:stop.lat,longitude:stop.lon,
+      daily:"temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code",
+      timezone:"auto",
+      start_date:stop.dateIn,
+      end_date:stop.dateOut,
+    });
+    fetch(`https://api.open-meteo.com/v1/forecast?${params}`)
+      .then(r=>r.json())
+      .then(d=>{ if(d.daily&&d.daily.time&&d.daily.time.length>0){WX_CACHE.forecast[fk]=d.daily;setForecast(d.daily);} })
+      .catch(e=>console.error("weather fetch:",e))
+      .finally(()=>setForecastLoading(false));
+  },[stop.lat,stop.lon,stop.dateIn,stop.dateOut]);
+
+  // ⭐ Next 5 days from today — תמיד
+  useEffect(()=>{
+    if(!stop.lat||!stop.lon)return;
+    const ck=wxK(stop.lat,stop.lon);
+    if(WX_CACHE.next5[ck]){setNext5(WX_CACHE.next5[ck]);return;}
+    setNext5Loading(true);
+    const params=new URLSearchParams({
+      latitude:stop.lat,longitude:stop.lon,
+      daily:"temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code",
+      timezone:"auto",
+      forecast_days:5,
+    });
+    fetch(`https://api.open-meteo.com/v1/forecast?${params}`)
+      .then(r=>r.json())
+      .then(d=>{ if(d.daily&&d.daily.time){WX_CACHE.next5[ck]=d.daily;setNext5(d.daily);} })
+      .catch(e=>console.error("next5:",e))
+      .finally(()=>setNext5Loading(false));
+  },[stop.lat,stop.lon]);
+
+  // ⭐ Historical September average (last 3 years)
+  useEffect(()=>{
+    if(!stop.lat||!stop.lon)return;
+    const ck=wxK(stop.lat,stop.lon);
+    if(WX_CACHE.historical[ck]){setHistorical(WX_CACHE.historical[ck]);return;}
+    setHistoricalLoading(true);
+    const years=[2022,2023,2024];
+    Promise.all(years.map(y=>{
+      const params=new URLSearchParams({
+        latitude:stop.lat,longitude:stop.lon,
+        daily:"temperature_2m_max,temperature_2m_min,precipitation_sum",
+        timezone:"auto",
+        start_date:`${y}-09-01`,
+        end_date:`${y}-09-30`,
+      });
+      return fetch(`https://archive-api.open-meteo.com/v1/archive?${params}`).then(r=>r.json());
+    })).then(results=>{
+      let allMax=[],allMin=[],allRain=[];
+      results.forEach(d=>{
+        if(d?.daily){
+          allMax=allMax.concat(d.daily.temperature_2m_max||[]);
+          allMin=allMin.concat(d.daily.temperature_2m_min||[]);
+          allRain=allRain.concat(d.daily.precipitation_sum||[]);
+        }
+      });
+      const valid=arr=>arr.filter(v=>v!=null&&!isNaN(v));
+      const avg=arr=>{const v=valid(arr);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;};
+      const sum=arr=>{const v=valid(arr);return v.length?v.reduce((s,x)=>s+x,0):null;};
+      const rainyDays=arr=>valid(arr).filter(v=>v>=1).length;
+      const totalDays=valid(allRain).length;
+      const histData={
+        avgMax:avg(allMax),
+        avgMin:avg(allMin),
+        totalRain:sum(allRain),
+        rainyDays:rainyDays(allRain),
+        totalDays,
+        years:years.length,
+      };
+      WX_CACHE.historical[ck]=histData;
+      setHistorical(histData);
+    }).catch(e=>console.error("historical:",e))
+    .finally(()=>setHistoricalLoading(false));
+  },[stop.lat,stop.lon]);
+
+  const wcode=c=>{
+    if(c==null)return "🌤️";
+    if(c===0)return "☀️";
+    if(c<=3)return "⛅";
+    if(c<=48)return "🌫️";
+    if(c<=67)return "🌧️";
+    if(c<=77)return "🌨️";
+    if(c<=82)return "🌦️";
+    if(c<=99)return "⛈️";
+    return "🌤️";
+  };
+  const wDesc=c=>{
+    if(c==null)return "";
+    if(c===0)return "בהיר";
+    if(c<=3)return "מעונן חלקית";
+    if(c<=48)return "ערפל";
+    if(c<=57)return "טפטוף";
+    if(c<=67)return "גשם";
+    if(c<=77)return "שלג";
+    if(c<=82)return "ממטרים";
+    if(c<=99)return "סופה";
+    return "";
+  };
+
+  const tripStart=stop.dateIn?new Date(stop.dateIn):null;
+  const today=new Date();
+  const daysAway=tripStart?Math.round((tripStart-today)/864e5):null;
+  const inWindow=daysAway!==null&&daysAway>=-1&&daysAway<=15;
+
+  return (
+    <div style={{marginBottom:10}}>
+      {/* ⚡ עכשיו - תמיד מופיע */}
+      {currentLoading&&!current&&(
+        <div style={{padding:"10px 13px",borderRadius:10,background:"#F0F9FF",border:"1px solid #BAE6FD",fontSize:12,color:"#0284C7",marginBottom:6}}>
+          טוען מזג אוויר נוכחי ב{stop.city}...
+        </div>
+      )}
+      {current&&(
+        <div style={{padding:"12px 14px",borderRadius:12,background:"linear-gradient(135deg,#ECFEFF 0%,#DBEAFE 100%)",border:"1px solid #67E8F9",marginBottom:6,display:"flex",alignItems:"center",gap:12,boxShadow:"0 1px 4px rgba(14,116,144,.08)"}}>
+          <div style={{fontSize:38,lineHeight:1,flexShrink:0}}>{wcode(current.weather_code)}</div>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontSize:10,fontWeight:700,color:"#0E7490",letterSpacing:".08em",marginBottom:3,textTransform:"uppercase"}}>עכשיו ב{stop.city} 🔴</div>
+            <div style={{display:"flex",alignItems:"baseline",gap:10,flexWrap:"wrap",marginBottom:3}}>
+              <span style={{fontSize:26,fontWeight:700,color:"#0E7490",lineHeight:1}}>{Math.round(current.temperature_2m)}°</span>
+              <span style={{fontSize:13,color:"#0369A1",fontWeight:500}}>{wDesc(current.weather_code)}</span>
+              {current.apparent_temperature!=null&&Math.abs(current.apparent_temperature-current.temperature_2m)>=2&&(
+                <span style={{fontSize:11,color:"#64748B"}}>מורגש {Math.round(current.apparent_temperature)}°</span>
+              )}
+            </div>
+            <div style={{fontSize:11,color:"#64748B",display:"flex",gap:10,flexWrap:"wrap"}}>
+              <span>💧 {Math.round(current.relative_humidity_2m)}%</span>
+              <span>💨 {Math.round(current.wind_speed_10m)} קמ״ש</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* תחזית טיול - רק אם בחלון 16 יום */}
+      {forecastLoading&&(
+        <div style={{padding:"8px 12px",borderRadius:10,background:"#F0F9FF",border:"1px solid #BAE6FD",fontSize:11,color:"#0284C7",marginBottom:6}}>טוען תחזית לתאריכי הטיול...</div>
+      )}
+      {forecast&&!forecastLoading&&(
+        <div style={{padding:"10px 12px",borderRadius:10,background:"#ECFEFF",border:"1px solid #67E8F9",marginBottom:6}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:7}}>
+            <span style={{fontSize:14}}>📅</span>
+            <span style={{fontSize:11,fontWeight:700,color:"#0E7490",letterSpacing:".05em"}}>תחזית לתאריכי הטיול</span>
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+            {forecast.time.slice(0,5).map((d,i)=>{
+              const dd=new Date(d);
+              const day=`${dd.getDate()}.${dd.getMonth()+1}`;
+              return (
+                <div key={d} style={{flex:"1 1 60px",minWidth:60,background:"#fff",borderRadius:8,padding:"5px 5px",textAlign:"center",border:"1px solid #CFFAFE"}}>
+                  <div style={{fontSize:9,color:"#64748B",marginBottom:1}}>{day}</div>
+                  <div style={{fontSize:16}}>{wcode(forecast.weather_code?.[i])}</div>
+                  <div style={{fontSize:11,fontWeight:700,color:"#0E7490"}}>{Math.round(forecast.temperature_2m_max?.[i])}°/{Math.round(forecast.temperature_2m_min?.[i])}°</div>
+                  {(forecast.precipitation_probability_max?.[i]||0)>=30&&<div style={{fontSize:9,color:"#0284C7"}}>💧{forecast.precipitation_probability_max[i]}%</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ⭐ תחזית 5 ימים הקרובים מהיום - תמיד מופיע אם הטיול רחוק */}
+      {!inWindow&&next5&&!next5Loading&&(
+        <div style={{padding:"10px 12px",borderRadius:10,background:"#F0FDF4",border:"1px solid #86EFAC",marginBottom:6}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:7}}>
+            <span style={{fontSize:14}}>🌤️</span>
+            <span style={{fontSize:11,fontWeight:700,color:"#15803D",letterSpacing:".05em"}}>תחזית 5 ימים הקרובים ב{stop.city}</span>
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+            {next5.time.slice(0,5).map((d,i)=>{
+              const dd=new Date(d);
+              const day=`${dd.getDate()}.${dd.getMonth()+1}`;
+              return (
+                <div key={d} style={{flex:"1 1 60px",minWidth:60,background:"#fff",borderRadius:8,padding:"5px 5px",textAlign:"center",border:"1px solid #BBF7D0"}}>
+                  <div style={{fontSize:9,color:"#64748B",marginBottom:1}}>{day}</div>
+                  <div style={{fontSize:16}}>{wcode(next5.weather_code?.[i])}</div>
+                  <div style={{fontSize:11,fontWeight:700,color:"#15803D"}}>{Math.round(next5.temperature_2m_max?.[i])}°/{Math.round(next5.temperature_2m_min?.[i])}°</div>
+                  {(next5.precipitation_probability_max?.[i]||0)>=30&&<div style={{fontSize:9,color:"#0284C7"}}>💧{next5.precipitation_probability_max[i]}%</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ⭐ ממוצע היסטורי לספטמבר - תמיד מופיע אם הטיול רחוק */}
+      {!inWindow&&historical&&!historicalLoading&&historical.avgMax!=null&&(
+        <div style={{padding:"10px 12px",borderRadius:10,background:"#FEF3C7",border:"1px solid #FCD34D",marginBottom:6}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:6}}>
+            <span style={{fontSize:14}}>📊</span>
+            <span style={{fontSize:11,fontWeight:700,color:"#92400E",letterSpacing:".05em"}}>ספטמבר ב{stop.city} (ממוצע {historical.years} שנים)</span>
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8,fontSize:12,color:"#78350F",marginBottom:stop.weatherTip?5:0}}>
+            <span><strong>🌡️ {Math.round(historical.avgMin)}°–{Math.round(historical.avgMax)}°</strong></span>
+            <span>💧 {Math.round(historical.totalRain)} מ"מ סה"כ</span>
+            <span>☔ {historical.rainyDays}/{historical.totalDays} ימי גשם</span>
+          </div>
+          {stop.weatherTip&&<div style={{fontSize:11,color:"#92400E",lineHeight:1.5,paddingTop:5,borderTop:"1px dashed #FCD34D"}}>💡 {stop.weatherTip}</div>}
+        </div>
+      )}
+      {!inWindow&&historicalLoading&&!historical&&(
+        <div style={{padding:"8px 12px",borderRadius:10,background:"#FEF3C7",border:"1px solid #FCD34D",fontSize:11,color:"#92400E",marginBottom:6}}>טוען ממוצע היסטורי לספטמבר...</div>
+      )}
+
+      {/* כפתור ממוצע ספטמבר ידני - רק כשתחזית הטיול כבר זמינה (בתוך 16 יום) */}
+      {stop.weather&&forecast&&(
+        <div>
+          <button onClick={()=>setShowSeasonal(s=>!s)} style={{fontSize:11,color:T.g500,background:"none",border:"none",cursor:"pointer",padding:0,fontFamily:"inherit",display:"flex",alignItems:"center",gap:4}}>
+            <span>📊</span>
+            <span>{showSeasonal?"הסתר":"הצג"} ממוצע ספטמבר היסטורי</span>
+            <span style={{fontSize:10}}>{showSeasonal?"▲":"▼"}</span>
+          </button>
+          {showSeasonal&&(
+            <div style={{marginTop:5,padding:"7px 11px",borderRadius:8,background:"#F0F9FF",border:"1px solid #BAE6FD",fontSize:11}}>
+              <div style={{fontWeight:600,color:"#0369A1",marginBottom:2}}>{stop.weather}</div>
+              <div style={{color:"#0284C7"}}>{stop.weatherTip}</div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TimelineTab({stops,flights,stays,attractions,notes,user,isAdmin,canEdit,onEditStop,onEditStay,onAddStay,onDelStop,onAddAttr,onEditAttr,onDelAttr,onCycleAttrStatus,onAskGuide,onAddNote,onEditNote,onDelNote}){
+  return(
+    <div>
+      {stops.map((st,i)=>{
+        const ss=stays.filter(s=>s.stopId===st.id);
+        const aa=attractions.filter(a=>a.stopId===st.id);
+        const inf=i>0?flights.find(f=>f.date===st.dateIn):null;
+        return(
+          <div key={st.id}>
+            {inf&&<div style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0 5px 54px",fontSize:11,color:T.g400}}>
+              <span>✈</span><span>{inf.from}→{inf.to} · {inf.airline} · {inf.time}</span>
+              <div style={{flex:1,height:1,background:T.g200}}/>
+            </div>}
+            <div style={{display:"flex",gap:14,position:"relative"}}>
+              <div style={{flexShrink:0,width:40,display:"flex",flexDirection:"column",alignItems:"center",paddingTop:4,position:"relative"}}>
+                <div style={{width:40,height:40,borderRadius:"50%",background:st.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,boxShadow:"0 2px 8px rgba(0,0,0,.15)",zIndex:1}}>{st.icon}</div>
+                {i<stops.length-1&&<div style={{position:"absolute",top:44,bottom:-24,width:2,background:T.g200}}/>}
+              </div>
+              <div style={{flex:1,paddingBottom:22}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,paddingTop:8,marginBottom:2}}>
+                  <span style={{fontSize:18,fontWeight:700,color:T.g900}}>{st.city}</span>
+                  <span style={{fontSize:11,fontWeight:600,padding:"2px 7px",borderRadius:20,background:T.g100,color:T.g500}}>{st.nights||nts(st.dateIn,st.dateOut)}n</span>
+                  {(isAdmin||canEdit)&&<button onClick={()=>onEditStop(st)} style={{marginRight:"auto",fontSize:11,padding:"2px 7px",borderRadius:20,background:"none",border:`1px solid ${T.g200}`,color:T.g500,cursor:"pointer",fontFamily:"inherit"}}>✏️</button>}
+                </div>
+                <div style={{fontSize:11,color:T.g400,marginBottom:10}}>{fmtDate(st.dateIn)}–{fmtDate(st.dateOut)}</div>
+                <WeatherBox stop={st}/>
+                {st.lat&&<div style={{marginBottom:10}}><MapView stops={[st]} stays={stays.filter(s=>s.stopId===st.id)} height={160} focusStopId={st.id} interactive={true}/></div>}
+                {st.about&&(
+                  <Section icon={st.flag||"📖"} title="רקע על המקום" subtitle={st.tagline}>
+                    <div style={{fontSize:12,color:T.g600,lineHeight:1.6,marginBottom:8}}>{st.about}</div>
+                    <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+                      {(st.chips||[]).map(c=><span key={c} style={{fontSize:10,padding:"2px 8px",borderRadius:20,background:T.g50,border:`1px solid ${T.g200}`,color:T.g600,fontWeight:500}}>{c}</span>)}
+                    </div>
+                  </Section>
+                )}
+                {st.notes&&<div style={{fontSize:12,color:T.g600,background:"#FFFBEB",borderRadius:8,padding:"7px 10px",marginBottom:8,lineHeight:1.5,border:"1px solid #FDE68A"}}>{st.notes}</div>}
+
+                <Section
+                  icon="🏨"
+                  title="לינה"
+                  count={ss.length}
+                  actions={(isAdmin||canEdit)?[<button key="add" onClick={()=>onAddStay(st.id)} style={{fontSize:11,padding:"2px 8px",borderRadius:20,background:T.tealLt,border:"none",color:T.tealDk,cursor:"pointer",fontFamily:"inherit",fontWeight:600}}>+ הוסף</button>]:null}
+                >
+                  {ss.length===0&&<div style={{fontSize:12,color:T.g400,fontStyle:"italic"}}>אין לינה מוגדרת</div>}
+                  {ss.map(stay=>{
+                    const stype=STAY_TYPES[stay.type]||STAY_TYPES.hotel;
+                    const n=nts(stay.checkIn,stay.checkOut);
+                    return(
+                      <div key={stay.id} style={{display:"flex",flexDirection:"column",gap:6,padding:"10px 12px",borderRadius:10,background:stype.bg,border:`1px solid ${stype.border}`,marginBottom:8}}>
+                        <div style={{display:"flex",gap:10}}>
+                          <div style={{fontSize:18,flexShrink:0}}>{stype.icon}</div>
+                          <div style={{flex:1,minWidth:0}}>
+                            <div style={{display:"flex",gap:5,alignItems:"center",flexWrap:"wrap",marginBottom:2}}>
+                              <span style={{fontSize:13,fontWeight:600,color:T.g900}}>{stay.name}</span>
+                              {stay.booked&&<span style={{fontSize:10,fontWeight:700,padding:"1px 6px",borderRadius:10,background:"#D1FAE5",color:"#065F46"}}>הוזמן ✓</span>}
+                            </div>
+                            {stay.address&&<div style={{fontSize:11,color:T.g500,marginBottom:2}}>{stay.address}</div>}
+                            {stay.notes&&<div style={{fontSize:11,color:T.g600,lineHeight:1.4,marginBottom:3}}>{stay.notes}</div>}
+                            <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                              {isAdmin&&<span style={{fontSize:12,fontWeight:600,color:stype.color}}>${stay.price}{stay.perNight?"/לילה":""}</span>}
+                              {isAdmin&&n>0&&<span style={{fontSize:11,color:T.g400}}>{n}n=${+stay.price*n}</span>}
+                              {(isAdmin||canEdit)&&<div style={{marginRight:"auto",display:"flex",gap:8,alignItems:"center"}}>
+                                <button onClick={()=>onEditStay(stay)} style={{fontSize:11,color:T.teal,background:"none",border:"none",cursor:"pointer",padding:0,fontWeight:600,fontFamily:"inherit"}}>עדכן ›</button>
+                                <button onClick={()=>onAddNote("stay",stay.id)} style={{fontSize:11,color:"#92400E",background:"#FFFBEB",border:"1px solid #FDE68A",cursor:"pointer",padding:"2px 8px",borderRadius:20,fontWeight:600,fontFamily:"inherit"}}>📝 פתק</button>
+                              </div>}
+                            </div>
+                          </div>
+                        </div>
+                        <NotesSection notes={notes} targetType="stay" targetId={stay.id} user={user} isAdmin={isAdmin} canEdit={canEdit} onEdit={onEditNote} onDel={onDelNote}/>
+                      </div>
+                    );
+                  })}
+                </Section>
+
+                <Section
+                  icon="🎯"
+                  title="אטרקציות"
+                  count={aa.length}
+                  actions={(isAdmin||canEdit)?[
+                    <button key="ask" onClick={()=>onAskGuide(st)} style={{fontSize:11,padding:"3px 9px",borderRadius:20,background:"#F5F3FF",border:"1px solid #DDD6FE",color:"#5B21B6",cursor:"pointer",fontFamily:"inherit",fontWeight:600}}>🤖 {st.flag==="🇹🇭"?"Somchai":"Minh"}</button>,
+                    <button key="add" onClick={()=>onAddAttr(st.id)} style={{fontSize:11,padding:"3px 9px",borderRadius:20,background:T.tealLt,border:"none",color:T.tealDk,cursor:"pointer",fontFamily:"inherit",fontWeight:600}}>+ הוסף</button>,
+                    <button key="note" onClick={()=>onAddNote("stop",st.id)} style={{fontSize:11,padding:"3px 9px",borderRadius:20,background:"#FFFBEB",border:"1px solid #FDE68A",color:"#92400E",cursor:"pointer",fontFamily:"inherit",fontWeight:600}}>📝</button>,
+                  ]:null}
+                >
+                  {aa.length===0&&<div style={{fontSize:12,color:T.g400,fontStyle:"italic",padding:"6px 0"}}>אין אטרקציות עדיין — שאל את המדריך או הוסף ידנית</div>}
+                  <div style={{display:"flex",flexDirection:"column",gap:6}}>
+                    {aa.map(a=>{
+                      const cat=ATTR_CATS[a.cat]||ATTR_CATS.exp;
+                      const stat=ATTR_STATUS[a.status]||ATTR_STATUS.idea;
+                      return(
+                        <div key={a.id} style={{display:"flex",gap:9,padding:"9px 11px",borderRadius:10,background:T.white,border:`1px solid ${T.g200}`,position:"relative"}}>
+                          <button onClick={()=>onCycleAttrStatus(a)} disabled={!(isAdmin||canEdit)} style={{flexShrink:0,width:30,height:30,borderRadius:"50%",background:stat.bg,border:`2px solid ${stat.border}`,fontSize:14,cursor:(isAdmin||canEdit)?"pointer":"default",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"inherit",padding:0}} title={`סטטוס: ${stat.label} (לחץ לשנות)`}>
+                            {stat.icon}
+                          </button>
+                          <div style={{flex:1,minWidth:0}}>
+                            <div style={{display:"flex",gap:6,alignItems:"center",flexWrap:"wrap",marginBottom:2}}>
+                              <span style={{fontSize:12}}>{cat.icon}</span>
+                              <span style={{fontSize:13,fontWeight:600,color:T.g900}}>{a.name}</span>
+                              <span style={{fontSize:9,fontWeight:700,padding:"1px 6px",borderRadius:10,background:cat.bg,color:cat.color}}>{cat.label}</span>
+                              <span style={{fontSize:9,fontWeight:700,padding:"1px 6px",borderRadius:10,background:stat.bg,color:stat.color}}>{stat.label}</span>
+                            </div>
+                            {a.desc&&<div style={{fontSize:11,color:T.g600,lineHeight:1.5,marginBottom:a.addr?2:0}}>{a.desc}</div>}
+                            {a.addr&&<div style={{fontSize:10,color:T.g400}}>📍 {a.addr}</div>}
+                            {(isAdmin||canEdit)&&<div style={{display:"flex",gap:8,marginTop:5}}>
+                              <button onClick={()=>onEditAttr(a)} style={{fontSize:10,color:T.teal,background:"none",border:"none",cursor:"pointer",padding:0,fontWeight:600,fontFamily:"inherit"}}>ערוך</button>
+                              <button onClick={()=>{if(window.confirm("למחוק את "+a.name+"?")) onDelAttr(a.id);}} style={{fontSize:10,color:T.red,background:"none",border:"none",cursor:"pointer",padding:0,fontWeight:600,fontFamily:"inherit"}}>מחק</button>
+                            </div>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </Section>
+
+                {(()=>{const myStopNotes=notes.filter(n=>n.targetType==="stop"&&n.targetId===st.id&&n.userId===user.id);return myStopNotes.length>0?(
+                  <Section icon="📝" title="הפתקים שלי" count={myStopNotes.length} headerBg="#FFFBEB" headerColor="#92400E">
+                    <NotesSection notes={notes} targetType="stop" targetId={st.id} user={user} isAdmin={isAdmin} canEdit={canEdit} onEdit={onEditNote} onDel={onDelNote}/>
+                  </Section>
+                ):null;})()}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function FlightsTab({flights,isAdmin,canEdit,onAdd,onEdit,onDel}){
+  const total3=flights.reduce((s,f)=>s+(+f.price||0),0)*3;
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+        <div>
+          <div style={{fontSize:15,fontWeight:700,color:T.g900}}>כל הטיסות</div>
+          {isAdmin&&<div style={{fontSize:12,color:T.g400}}>ל-3: <strong style={{color:T.teal}}>${total3.toLocaleString()}</strong></div>}
+        </div>
+        {(isAdmin||canEdit)&&<Btn onClick={onAdd} sm>+ טיסה</Btn>}
+      </div>
+      {[...flights].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)).map(f=>{
+        const st=FL_STATUS[f.status]||FL_STATUS.planned;
+        return(
+          <Card key={f.id} style={{marginBottom:10}}>
+            <div style={{padding:"12px 14px"}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+                <div style={{display:"flex",alignItems:"center",gap:8}}>
+                  <span style={{fontSize:16,fontWeight:700}}>{f.from}</span>
+                  <span style={{color:T.g400}}>→</span>
+                  <span style={{fontSize:16,fontWeight:700}}>{f.to}</span>
+                </div>
+                <span style={{fontSize:11,fontWeight:600,padding:"2px 8px",borderRadius:10,background:st.bg,color:st.color}}>{st.label}</span>
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:4,marginBottom:f.notes?6:0}}>
+                {[["תאריך",fmtDate(f.date)],["שעה",f.time],["חברה",f.airline],
+                  ...(f.num?[["טיסה",f.num]]:[]),
+                  ...(isAdmin?[["$/אדם","$"+f.price],["×3","$"+(+f.price*3).toLocaleString()]]:[[" "," "],[" "," "]]),
+                ].map(([l,v],i)=>(
+                  <div key={i} style={{fontSize:12}}><span style={{fontSize:10,color:T.g400}}>{l} </span><strong style={{color:l==="×3"?T.teal:T.g700}}>{v}</strong></div>
+                ))}
+              </div>
+              {f.notes&&<div style={{fontSize:12,color:T.g600,background:T.g50,borderRadius:8,padding:"6px 10px",marginBottom:6}}>{f.notes}</div>}
+              {(isAdmin||canEdit)&&<div style={{display:"flex",gap:6,justifyContent:"flex-end",paddingTop:8,borderTop:`1px solid ${T.g100}`}}>
+                <Btn v="ghost" sm onClick={()=>onEdit(f)}>✏️ ערוך</Btn>
+                <Btn v="danger" sm onClick={()=>onDel(f.id)}>מחק</Btn>
+              </div>}
+            </div>
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
+function StaysTab({stays,stops,isAdmin,canEdit,onAdd,onEdit,onDel}){
+  const total=stays.reduce((s,h)=>{const n=nts(h.checkIn,h.checkOut);return s+(h.perNight?+h.price*n:+h.price)||0;},0);
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+        <div>
+          <div style={{fontSize:15,fontWeight:700,color:T.g900}}>כל הלינות</div>
+          {isAdmin&&<div style={{fontSize:12,color:T.g400}}>סה״כ: <strong style={{color:T.teal}}>${total.toLocaleString()}</strong></div>}
+        </div>
+        {(isAdmin||canEdit)&&<Btn onClick={()=>onAdd(null)} sm>+ לינה</Btn>}
+      </div>
+      {stops.map(stop=>{
+        const ss=stays.filter(s=>s.stopId===stop.id);
+        return(
+          <div key={stop.id} style={{marginBottom:16}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+              <span>{stop.icon}</span>
+              <span style={{fontSize:14,fontWeight:700,color:T.g800}}>{stop.city}</span>
+              <span style={{fontSize:11,color:T.g400}}>{fmtDate(stop.dateIn)}–{fmtDate(stop.dateOut)}</span>
+            </div>
+            {ss.length===0&&(
+              (isAdmin||canEdit)
+                ?<div onClick={()=>onAdd(stop.id)} style={{padding:"10px",borderRadius:10,background:T.g50,border:`1px dashed ${T.g300}`,fontSize:12,color:T.g400,textAlign:"center",cursor:"pointer"}}>+ הוסף לינה ל{stop.city}</div>
+                :<div style={{padding:"10px",borderRadius:10,background:T.g50,fontSize:12,color:T.g400,textAlign:"center"}}>טרם נקבעה לינה</div>
+            )}
+            {ss.map(stay=>{
+              const stype=STAY_TYPES[stay.type]||STAY_TYPES.hotel;
+              const n=nts(stay.checkIn,stay.checkOut);
+              return(
+                <Card key={stay.id} style={{marginBottom:8}}>
+                  <div style={{padding:"12px 14px"}}>
+                    <div style={{display:"flex",gap:10}}>
+                      <div style={{fontSize:20,flexShrink:0}}>{stype.icon}</div>
+                      <div style={{flex:1}}>
+                        <div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center",marginBottom:2}}>
+                          <span style={{fontSize:14,fontWeight:700,color:T.g900}}>{stay.name}</span>
+                          <span style={{fontSize:10,fontWeight:600,padding:"1px 7px",borderRadius:10,background:stype.bg,color:stype.color,border:`1px solid ${stype.border}`}}>{stype.label}</span>
+                          {stay.booked&&<span style={{fontSize:10,fontWeight:700,padding:"1px 6px",borderRadius:10,background:"#D1FAE5",color:"#065F46"}}>הוזמן ✓</span>}
+                        </div>
+                        {stay.address&&<div style={{fontSize:12,color:T.g500,marginBottom:2}}>{stay.address}</div>}
+                        <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:stay.notes?4:0}}>
+                          <span style={{fontSize:12,color:T.g500}}>{fmtDate(stay.checkIn)}–{fmtDate(stay.checkOut)}</span>
+                          {isAdmin&&<span style={{fontSize:12,fontWeight:600,color:stype.color}}>${stay.price}{stay.perNight?"/לילה":""}</span>}
+                          {isAdmin&&n>0&&<span style={{fontSize:12,color:T.teal,fontWeight:600}}>סה״כ: ${+stay.price*n}</span>}
+                        </div>
+                        {stay.notes&&<div style={{fontSize:11,color:T.g600,lineHeight:1.4,marginBottom:3}}>{stay.notes}</div>}
+                        {stay.link&&<a href={stay.link} target="_blank" rel="noreferrer" style={{fontSize:11,color:T.teal}}>🔗 קישור</a>}
+                      </div>
+                    </div>
+                    {(isAdmin||canEdit)&&<div style={{display:"flex",gap:6,justifyContent:"flex-end",marginTop:10,paddingTop:8,borderTop:`1px solid ${T.g100}`}}>
+                      <Btn v="ghost" sm onClick={()=>onEdit(stay)}>✏️ ערוך</Btn>
+                      <Btn v="danger" sm onClick={()=>onDel(stay.id)}>מחק</Btn>
+                    </div>}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function SummaryTab({stops,flights,stays,isAdmin}){
+  const ft=flights.reduce((s,f)=>s+(+f.price||0),0)*3;
+  const ht=stays.reduce((s,h)=>{const n=nts(h.checkIn,h.checkOut);return s+(h.perNight?+h.price*n:+h.price)||0;},0);
+  const CL=["E-Visa לוייטנאם ($25/אדם)","ביטוח נסיעות","חיסונים — הפטיטיס A+B, טיפוס","הזמנת Airbnb האנוי","הזמנת וילה הוי אן","הזמנת ריזורט פו קווק","SIM וייטנאמי","הורדת Grab"];
+  return(
+    <div>
+      {isAdmin&&<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
+        {[["טיסות (×3)","$"+ft.toLocaleString(),`${flights.filter(f=>f.status==="confirmed").length}/${flights.length} מאושרות`,T.blue],
+          ["לינות","$"+ht.toLocaleString(),`${stays.filter(s=>s.booked).length}/${stays.length} הוזמנו`,T.amber],
+          ["סה״כ משוער","$"+(ft+ht+900).toLocaleString(),"+ אוכל, סיורים",T.tealDk],
+          ["ממוצע יומי","$"+Math.round((ft+ht+900)/19),"19 ימים",T.teal],
+        ].map(([l,v,s,c])=>(
+          <Card key={l}><div style={{padding:"12px 14px"}}><div style={{fontSize:11,color:T.g400,marginBottom:2}}>{l}</div><div style={{fontSize:19,fontWeight:700,color:c,marginBottom:1}}>{v}</div><div style={{fontSize:11,color:T.g400}}>{s}</div></div></Card>
+        ))}
+      </div>}
+      <Card style={{marginBottom:12}}>
+        <div style={{padding:"14px 16px"}}>
+          <Lbl c="סטטוס לינות"/>
+          {stops.map(s=>{
+            const ss=stays.filter(h=>h.stopId===s.id);
+            const ok=ss.some(h=>h.booked);
+            const has=ss.length>0;
+            return(
+              <div key={s.id} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderBottom:`1px solid ${T.g100}`}}>
+                <span>{s.icon}</span>
+                <span style={{fontSize:13,flex:1,color:T.g700,fontWeight:500}}>{s.city}</span>
+                <span style={{fontSize:11,fontWeight:600,padding:"2px 9px",borderRadius:10,background:ok?"#D1FAE5":has?"#FEF3C7":"#FEE2E2",color:ok?"#065F46":has?"#92400E":"#991B1B"}}>{ok?"הוזמן ✓":has?"לא הוזמן":"חסר"}</span>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+      <Card>
+        <div style={{padding:"14px 16px"}}>
+          <Lbl c="צ׳קליסט"/>
+          {CL.map((t,i)=>(
+            <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"7px 0",borderBottom:i<CL.length-1?`1px solid ${T.g100}`:"none"}}>
+              <div style={{width:17,height:17,borderRadius:4,border:`2px solid ${T.g300}`,flexShrink:0,marginTop:1}}/>
+              <span style={{fontSize:13,color:T.g700}}>{t}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function App(){
+  const [user,setUser]=useState(null);
+  const [stops,setStops]=useState(DEF_STOPS);
+  const [flights,setFlights]=useState(DEF_FLIGHTS);
+  const [stays,setStays]=useState(DEF_STAYS);
+  const [attractions,setAttractions]=useState(DEF_ATTRACTIONS);
+  const [convs,setConvs]=useState([]);
+  const [activeConvId,setActiveConvId]=useState(null);
+  const [notes,setNotes]=useState([]);
+  const [synced,setSynced]=useState(false);
+  const [saving,setSaving]=useState(false);
+  const [tab,setTab]=useState("timeline");
+  const [modal,setModal]=useState(null);
+
+  const isAdmin=user?.admin===true;
+  const canEdit=user?.canEdit===true;
+
+  useEffect(()=>{
+    if(!user)return;
+    let mounted=true;
+    // Merge stops with defaults to recover missing lat/lon/etc
+    const mergeStop=s=>{
+      const def=DEF_STOPS.find(d=>d.id===s.id);
+      if(!def)return s;
+      return {...def,...s,lat:s.lat||def.lat,lon:s.lon||def.lon,color:s.color||def.color,icon:s.icon||def.icon,flag:s.flag||def.flag};
+    };
+    (async()=>{
+      const data=await fb.get("trip");
+      if(!mounted)return;
+      if(data){
+        if(data.stops){
+          const merged=Object.values(data.stops).map(mergeStop);
+          setStops(merged);
+          // Auto-heal: write back if lat/lon were missing
+          const needsHealing=Object.values(data.stops).some(s=>{
+            const def=DEF_STOPS.find(d=>d.id===s.id);
+            return def&&(!s.lat||!s.lon);
+          });
+          if(needsHealing){
+            console.log("Healing stops with missing lat/lon");
+            await fb.set("trip/stops",Object.fromEntries(merged.map(s=>[s.id,s])));
+          }
+        }
+        if(data.flights)setFlights(Object.values(data.flights));
+        if(data.stays)setStays(Object.values(data.stays));
+        if(data.attractions)setAttractions(Object.values(data.attractions));
+        else await fb.set("trip/attractions",Object.fromEntries(DEF_ATTRACTIONS.map(a=>[a.id,a])));
+      }else{
+        await fb.set("trip/stops",Object.fromEntries(DEF_STOPS.map(s=>[s.id,s])));
+        await fb.set("trip/flights",Object.fromEntries(DEF_FLIGHTS.map(f=>[f.id,f])));
+        await fb.set("trip/stays",Object.fromEntries(DEF_STAYS.map(h=>[h.id,h])));
+        await fb.set("trip/attractions",Object.fromEntries(DEF_ATTRACTIONS.map(a=>[a.id,a])));
+      }
+      if(mounted)setSynced(true);
+    })();
+    const u1=fb.listen("trip/stops",   d=>{ if(mounted&&d)setStops(Object.values(d).map(mergeStop)); });
+    const u2=fb.listen("trip/flights", d=>{ if(mounted&&d)setFlights(Object.values(d)); });
+    const u3=fb.listen("trip/stays",   d=>{ if(mounted&&d)setStays(Object.values(d)); });
+    const u4=fb.listen("trip/attractions",d=>{ if(mounted&&d)setAttractions(Object.values(d)); });
+    const u5=fb.listen("trip/conversations",d=>{ if(mounted)setConvs(d?Object.values(d):[]); });
+    const u6=fb.listen("trip/notes",d=>{ if(mounted)setNotes(d?Object.values(d):[]); });
+    return ()=>{ mounted=false; u1(); u2(); u3(); u4(); u5(); u6(); };
+  },[user]);
+
+  const newConv=()=>{
+    const id="c"+uid();
+    const conv={id,userId:user.id,title:"שיחה חדשה",msgs:[{role:"assistant",content:`שלום ${user.name}! אני המדריך שלכם. שאלו אותי כל שאלה על הטיול 🗺️`}],created:Date.now(),updated:Date.now()};
+    setConvs(p=>[...p,conv]);
+    setActiveConvId(id);
+    fb.patch("trip/conversations",{[id]:conv});
+    return conv;
+  };
+  const saveConv=async c=>{
+    setConvs(p=>{const e=p.find(x=>x.id===c.id);return e?p.map(x=>x.id===c.id?c:x):[...p,c];});
+    if(!activeConvId||activeConvId!==c.id)setActiveConvId(c.id);
+    await fb.patch("trip/conversations",{[c.id]:c});
+  };
+  const delConv=async id=>{
+    setConvs(p=>p.filter(c=>c.id!==id));
+    if(activeConvId===id)setActiveConvId(null);
+    await fb.del("trip/conversations/"+id);
+  };
+  const renameConv=async (id,title)=>{
+    setConvs(p=>p.map(c=>c.id===id?{...c,title,updated:Date.now()}:c));
+    const c=convs.find(x=>x.id===id);
+    if(c)await fb.patch("trip/conversations",{[id]:{...c,title,updated:Date.now()}});
+  };
+
+  const saveNote=async n=>{
+    setNotes(p=>{const e=p.find(x=>x.id===n.id);return e?p.map(x=>x.id===n.id?n:x):[...p,n];});
+    setModal(null);
+    await fb.patch("trip/notes",{[n.id]:n});
+  };
+  const delNote=async id=>{
+    setNotes(p=>p.filter(n=>n.id!==id));
+    await fb.del("trip/notes/"+id);
+  };
+
+  const saveFlight=async f=>{setFlights(p=>{const e=p.find(x=>x.id===f.id);return e?p.map(x=>x.id===f.id?f:x):[...p,f];});setModal(null);setSaving(true);await fb.patch("trip/flights",{[f.id]:f});setSaving(false);};
+  const delFlight=async id=>{setFlights(p=>p.filter(f=>f.id!==id));await fb.del(`trip/flights/${id}`);};
+  const saveStay=async s=>{setStays(p=>{const e=p.find(x=>x.id===s.id);return e?p.map(x=>x.id===s.id?s:x):[...p,s];});setModal(null);setSaving(true);await fb.patch("trip/stays",{[s.id]:s});setSaving(false);};
+  const delStay=async id=>{setStays(p=>p.filter(s=>s.id!==id));await fb.del(`trip/stays/${id}`);};
+  const saveStop=async s=>{
+    const intlOut = flights.find(f=>f.from==="TLV");
+    const intlIn  = flights.find(f=>f.to==="TLV");
+    const tripStart = intlOut?.date || "2026-09-04";
+    const tripEnd   = intlIn?.date  || "2026-09-22";
+
+    const addDays=(dateStr,n)=>{
+      const d=new Date(dateStr); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10);
+    };
+    const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+
+    const nights = s.nights>0 ? s.nights : Math.max(1,daysBetween(s.dateIn,s.dateOut));
+    const updatedStop = {...s, nights, dateOut: addDays(s.dateIn, nights)};
+
+    const sorted = [...stops].sort((a,b)=>a.dateIn.localeCompare(b.dateIn));
+    const idx = sorted.findIndex(x=>x.id===s.id);
+    let cursor = updatedStop.dateOut;
+    const cascaded = sorted.map((st,i)=>{
+      if(i<=idx) return st.id===s.id ? updatedStop : st;
+      const stNights = st.nights || Math.max(1,daysBetween(st.dateIn,st.dateOut));
+      const newIn  = cursor;
+      const newOut = addDays(newIn, stNights);
+      const cappedIn  = newIn  <= tripEnd ? newIn  : tripEnd;
+      const cappedOut = newOut <= tripEnd ? newOut : tripEnd;
+      cursor = cappedOut;
+      return {...st, dateIn:cappedIn, dateOut:cappedOut, nights:Math.max(0,daysBetween(cappedIn,cappedOut))};
+    });
+
+    setStops(cascaded);
+    setModal(null);
+    setSaving(true);
+    const updates = Object.fromEntries(cascaded.map(st=>[st.id,st]));
+    await fb.set("trip/stops", updates);
+    setSaving(false);
+  };
+  const addStop=async()=>{ const id="s"+uid(); const newStop={id,city:"עיר חדשה",eng:"New City",icon:"🗺️",color:"#374151",dateIn:"",dateOut:"",nights:0,notes:"",flag:"",tagline:"",about:"",chips:[]}; setStops(p=>[...p,newStop]); setModal({t:"stop",d:newStop}); setSaving(true);await fb.patch("trip/stops",{[id]:newStop});setSaving(false); };
+  const delStop=async id=>{ setStops(p=>p.filter(s=>s.id!==id)); const staysToKeep=stays.filter(s=>s.stopId!==id); setStays(staysToKeep); const attrsToKeep=attractions.filter(a=>a.stopId!==id); setAttractions(attrsToKeep); setModal(null); await fb.del("trip/stops/"+id); await fb.set("trip/stays",Object.fromEntries(staysToKeep.map(s=>[s.id,s]))); await fb.set("trip/attractions",Object.fromEntries(attrsToKeep.map(a=>[a.id,a]))); };
+
+  const saveAttr=async a=>{
+    setAttractions(p=>{const e=p.find(x=>x.id===a.id);return e?p.map(x=>x.id===a.id?a:x):[...p,a];});
+    setModal(null);setSaving(true);
+    await fb.patch("trip/attractions",{[a.id]:a});
+    setSaving(false);
+  };
+  const delAttr=async id=>{ setAttractions(p=>p.filter(a=>a.id!==id)); await fb.del("trip/attractions/"+id); };
+  const cycleAttrStatus=async a=>{
+    const order=["idea","want","done"];
+    const next=order[(order.indexOf(a.status)+1)%order.length];
+    const updated={...a,status:next};
+    setAttractions(p=>p.map(x=>x.id===a.id?updated:x));
+    await fb.patch("trip/attractions",{[a.id]:updated});
+  };
+
+  if(!user)return <LoginScreen onLogin={setUser}/>;
+
+  const ft=flights.reduce((s,f)=>s+(+f.price||0),0)*3;
+  const ht=stays.reduce((s,h)=>{const n=nts(h.checkIn,h.checkOut);return s+(h.perNight?+h.price*n:+h.price)||0;},0);
+
+  const TABS=[
+    {id:"timeline",l:"מסלול",i:"🗺"},
+    {id:"map",l:"מפה",i:"📍"},
+    {id:"flights",l:"טיסות",i:"✈"},
+    {id:"stays",l:"לינה",i:"🏨"},
+    {id:"summary",l:"סיכום",i:"📋"},
+    {id:"ai",l:"AI",i:"✦"},
+  ];
+
+  return(
+    <div style={{background:T.sand,minHeight:"100vh",fontFamily:"'DM Sans','Segoe UI',sans-serif",direction:"rtl",fontSize:14}}>
+      <div style={{background:`linear-gradient(160deg,${T.tealDk},${T.teal} 60%,${T.tealMd})`,padding:"16px 18px 0",color:"#fff"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:12}}>
+          <div>
+            <div style={{fontSize:10,fontWeight:600,letterSpacing:".15em",textTransform:"uppercase",color:"rgba(255,255,255,.5)",marginBottom:3}}>Trip Manager · Sep 2026</div>
+            <div style={{fontFamily:"Georgia,serif",fontSize:24,fontWeight:900,lineHeight:1.1}}>Vietnam &amp; Bangkok</div>
+            <div style={{fontSize:11,color:"rgba(255,255,255,.55)",marginTop:2}}>4.09 – 22.09 · 3 נוסעים · 18 לילות</div>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4}}>
+            <div style={{fontSize:11,padding:"3px 10px",borderRadius:20,background:"rgba(255,255,255,.15)",color:"rgba(255,255,255,.8)"}}>{user.icon} {user.name}{user.admin?" ADMIN":""}</div>
+            <div style={{fontSize:10,padding:"2px 8px",borderRadius:20,background:synced?"rgba(255,255,255,.2)":"rgba(255,255,255,.1)",color:"rgba(255,255,255,.7)"}}>{saving?"שומר...":synced?"🔴 Live":"⏳ מתחבר"}</div>
+            <button onClick={()=>{setUser(null);setSynced(false);}} style={{fontSize:10,color:"rgba(255,255,255,.4)",background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",padding:0}}>החלף משתמש</button>
+          </div>
+        </div>
+        <div style={{display:"flex",background:"rgba(255,255,255,.1)",borderRadius:"10px 10px 0 0",overflow:"hidden"}}>
+          {[["טיסות",flights.length],["לינות",stays.length],["הוזמנו",stays.filter(s=>s.booked).length+"/"+stays.length],
+            ...(isAdmin?[["עלות","$"+(ft+ht).toLocaleString()]]:[[" "," "]])
+          ].map(([l,v],i)=>(
+            <div key={l} style={{flex:1,padding:"10px 0",textAlign:"center",borderLeft:i>0?"1px solid rgba(255,255,255,.15)":"none"}}>
+              <div style={{fontSize:15,fontWeight:700}}>{v}</div>
+              <div style={{fontSize:9,opacity:.5,letterSpacing:".04em",textTransform:"uppercase"}}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{position:"sticky",top:0,zIndex:100,background:T.white,borderBottom:`1px solid ${T.g200}`,boxShadow:"0 1px 8px rgba(0,0,0,.06)"}}>
+        <div style={{display:"flex"}}>
+          {TABS.map(t=>(
+            <button key={t.id} onClick={()=>setTab(t.id)} style={{flex:1,padding:"10px 2px",textAlign:"center",fontSize:11,fontWeight:tab===t.id?700:500,color:tab===t.id?T.teal:T.g400,background:"none",border:"none",borderBottom:tab===t.id?`2px solid ${T.teal}`:"2px solid transparent",cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
+              <div style={{fontSize:14,marginBottom:1}}>{t.i}</div>{t.l}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{maxWidth:640,margin:"0 auto",padding:"16px 14px 60px"}}>
+        {tab==="timeline"&&<><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}><div style={{fontSize:15,fontWeight:700,color:T.g900}}>מסלול הטיול</div>{(isAdmin||canEdit)&&<Btn sm onClick={addStop}>+ עצירה</Btn>}</div><TimelineTab stops={stops} flights={flights} stays={stays} attractions={attractions} notes={notes} user={user} isAdmin={isAdmin} canEdit={canEdit} onEditStop={st=>setModal({t:"stop",d:st})} onEditStay={s=>setModal({t:"editStay",d:s})} onAddStay={id=>setModal({t:"addStay",d:{stopId:id||stops[0]?.id}})} onDelStop={delStop} onAddAttr={id=>setModal({t:"addAttr",d:{stopId:id||stops[0]?.id}})} onEditAttr={a=>setModal({t:"editAttr",d:a})} onDelAttr={delAttr} onCycleAttrStatus={cycleAttrStatus} onAskGuide={st=>setModal({t:"askGuide",d:st})} onAddNote={(targetType,targetId)=>setModal({t:"addNote",d:{targetType,targetId}})} onEditNote={n=>setModal({t:"editNote",d:n})} onDelNote={delNote}/></>}
+        {tab==="map"     &&<MapTab stops={stops} stays={stays}/>}
+        {tab==="flights" &&<FlightsTab flights={flights} isAdmin={isAdmin} canEdit={canEdit} onAdd={()=>setModal({t:"addFlight"})} onEdit={f=>setModal({t:"editFlight",d:f})} onDel={delFlight}/>}
+        {tab==="stays"   &&<StaysTab stays={stays} stops={stops} isAdmin={isAdmin} canEdit={canEdit} onAdd={id=>setModal({t:"addStay",d:{stopId:id||stops[0]?.id}})} onEdit={s=>setModal({t:"editStay",d:s})} onDel={delStay}/>}
+        {tab==="summary" &&<SummaryTab stops={stops} flights={flights} stays={stays} isAdmin={isAdmin}/>}
+        {tab==="ai"      &&<AIChat stops={stops} flights={flights} stays={stays} user={user} convs={convs} activeConvId={activeConvId} setActiveConvId={setActiveConvId} saveConv={saveConv} delConv={delConv} renameConv={renameConv} newConv={newConv}/>}
+      </div>
+
+      {(isAdmin||canEdit)&&modal?.t==="addFlight"  &&<Modal title="טיסה חדשה"  onClose={()=>setModal(null)}><FlightForm onSave={f=>saveFlight({...f,id:uid()})} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="editFlight" &&<Modal title="עריכת טיסה" onClose={()=>setModal(null)}><FlightForm init={modal.d} onSave={saveFlight} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="addStay"    &&<Modal title="לינה חדשה"   onClose={()=>setModal(null)}><StayForm init={modal.d} stops={stops} onSave={s=>saveStay({...s,id:uid()})} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="editStay"   &&<Modal title="עריכת לינה"  onClose={()=>setModal(null)}><StayForm init={modal.d} stops={stops} onSave={saveStay} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="stop"       &&<Modal title={`עריכת ${modal.d.city}`} onClose={()=>setModal(null)}><StopForm init={modal.d} onSave={saveStop} onClose={()=>setModal(null)} onDelete={isAdmin?delStop:null}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="addAttr"    &&<Modal title="אטרקציה חדשה" onClose={()=>setModal(null)}><AttractionForm init={modal.d} stops={stops} onSave={a=>saveAttr({...a,id:"a"+uid()})} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="editAttr"   &&<Modal title="עריכת אטרקציה" onClose={()=>setModal(null)}><AttractionForm init={modal.d} stops={stops} onSave={saveAttr} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="addNote"    &&<Modal title="פתק חדש" onClose={()=>setModal(null)}><NoteForm onSave={n=>saveNote({...n,id:"n"+uid(),userId:user.id,targetType:modal.d.targetType,targetId:modal.d.targetId,created:Date.now()})} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="editNote"   &&<Modal title="עריכת פתק" onClose={()=>setModal(null)}><NoteForm init={modal.d} onSave={saveNote} onClose={()=>setModal(null)}/></Modal>}
+      {(isAdmin||canEdit)&&modal?.t==="askGuide"   &&<Modal title={`שאל את ${modal.d.flag==="🇹🇭"?"Somchai":"Minh"}`} onClose={()=>setModal(null)}><AskGuideForm stop={modal.d} onClose={()=>setModal(null)}/></Modal>}
+      {!isAdmin&&canEdit &&modal?.t==="mStop"      &&<Modal title={`הערות — ${modal.d.city}`} onClose={()=>setModal(null)}><MemberStopForm init={modal.d} onSave={saveStop} onClose={()=>setModal(null)}/></Modal>}
+    </div>
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App/>);
+</script>
+</body>
+</html>

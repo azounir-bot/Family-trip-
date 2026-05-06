@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vietnam 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal-dark:#1B4D45;--teal:#2A6B5E;--teal-mid:#3D8C7A;--teal-light:#E8F4F1;
+  --sand:#F7F4EF;--white:#FFFFFF;
+  --gray-50:#F9F9F7;--gray-100:#EFEFEB;--gray-200:#DDDDD6;--gray-300:#C8C8BE;
+  --gray-400:#9A9A90;--gray-500:#6E6E64;--gray-600:#5A5A52;--gray-800:#2A2A24;
+  --radius:14px;--shadow:0 2px 12px rgba(0,0,0,.07);--shadow-md:0 4px 20px rgba(0,0,0,.1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--gray-800);font-family:'DM Sans',sans-serif;font-weight:400;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* HERO */
+.hero{
+  background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal) 55%,var(--teal-mid) 100%);
+  padding:40px 24px 36px;text-align:center;color:white;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px}
+.hero-title{font-family:'Playfair Display',serif;font-size:58px;font-weight:900;color:white;line-height:.95;margin-bottom:5px}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.65);margin-bottom:24px;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:0;background:rgba(255,255,255,.1);border-radius:12px;padding:14px 0;max-width:380px;margin:0 auto 20px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+.hero-stat{flex:1;text-align:center;border-left:1px solid rgba(255,255,255,.15)}
+.hero-stat:last-child{border-left:none}
+.hero-stat-val{font-size:20px;font-weight:700;color:white;line-height:1}
+.hero-stat-lbl{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px}
+.hero-stops{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.01em}
+.hero-stops span{color:rgba(255,255,255,.75);font-weight:500}
+
+/* TABS */
+.tabs-wrap{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--gray-200);box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.tabs{display:flex;max-width:680px;margin:0 auto;padding:0 16px}
+.tab{flex:1;padding:13px 0;text-align:center;font-size:14px;font-weight:500;color:var(--gray-400);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;user-select:none}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+.tab:hover:not(.active){color:var(--gray-600)}
+
+/* CONTENT */
+.content{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:16px;position:relative}
+.tl-item:not(:last-child) .tl-spine::after{content:'';position:absolute;top:44px;bottom:0;right:19px;width:2px;background:var(--gray-200)}
+.tl-spine{position:relative;flex-shrink:0;width:40px;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.tl-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.tl-body{flex:1;padding-bottom:24px}
+.tl-header{display:flex;align-items:center;gap:10px;margin-bottom:4px;padding-top:8px}
+.tl-city{font-size:20px;font-weight:700;color:var(--gray-800)}
+.tl-badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--gray-100);color:var(--gray-600)}
+.tl-days{font-size:12px;color:var(--gray-400);margin-bottom:10px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.tag-culture{background:#EDE9FE;color:#5B21B6}
+.tag-food{background:#FEF3C7;color:#92400E}
+.tag-beach{background:#DBEAFE;color:#1E40AF}
+.tag-nature{background:#D1FAE5;color:#065F46}
+.tag-airbnb{background:#FFE4D6;color:#C2410C}
+.tag-hotel{background:#DBEAFE;color:#1E40AF}
+.tag-resort{background:#D1FAE5;color:#065F46}
+
+.tl-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--gray-100);overflow:hidden}
+.card-section{padding:16px 18px;border-bottom:1px solid var(--gray-100)}
+.card-section:last-child{border-bottom:none}
+.section-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px}
+.act-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.act-list li{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--gray-600);line-height:1.45}
+.act-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.accom-row{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px}
+.accom-row.airbnb{background:#FFF5F0;border:1px solid #FECDB0}
+.accom-row.hotel{background:#F0F6FF;border:1px solid #BFDBFE}
+.accom-row.resort{background:#F0FBF6;border:1px solid #A7F3D0}
+.accom-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.accom-title{font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:2px}
+.accom-desc{font-size:12px;color:var(--gray-600);line-height:1.5}
+.tip-row{display:flex;gap:8px;align-items:flex-start;background:#FFFBEB;padding:12px 14px;border-radius:10px;border:1px solid #FDE68A}
+.tip-ico{font-size:14px;flex-shrink:0;margin-top:2px}
+.tip-text{font-size:13px;color:#92400E;line-height:1.5}
+
+/* transport */
+.transport-strip{display:flex;align-items:center;gap:10px;padding:6px 0 6px 56px;font-size:12px;color:var(--gray-400)}
+.t-line{flex:1;height:1px;background:var(--gray-200)}
+
+/* FLIGHTS TAB */
+.fl-header{text-align:center;margin-bottom:18px}
+.fl-header h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:3px}
+.fl-header p{font-size:13px;color:var(--gray-400)}
+.fl-card{background:var(--white);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border:1px solid var(--gray-100);margin-bottom:12px}
+.fl-route{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fl-ap{text-align:center}
+.fl-code{font-size:22px;font-weight:700;color:var(--gray-800)}
+.fl-city{font-size:11px;color:var(--gray-400);margin-top:1px}
+.fl-arrow{flex:1;display:flex;align-items:center;padding:0 10px}
+.fl-line{flex:1;height:1px;background:var(--gray-200)}
+.fl-plane{font-size:16px;margin:0 6px}
+.fl-meta{display:flex;justify-content:space-between;align-items:center;padding-top:11px;border-top:1px solid var(--gray-100)}
+.fl-detail{font-size:12px;color:var(--gray-500)}
+.fl-detail strong{color:var(--gray-800);font-weight:600}
+.fl-price{font-size:13px;font-weight:700;color:var(--teal)}
+.fl-btn{display:block;width:100%;padding:12px;text-align:center;background:var(--teal);color:white;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;margin-top:10px;cursor:pointer;border:none;transition:background .15s;font-family:'DM Sans',sans-serif}
+.fl-btn:hover{background:var(--teal-dark)}
+.int-box{background:var(--teal-light);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.int-title{font-size:13px;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+.int-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.int-row:last-child{border-bottom:none;font-weight:600;padding-top:10px;margin-top:2px}
+
+/* TIPS TAB */
+.tips-sec{margin-bottom:22px}
+.tips-sec-title{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.tip-card{background:var(--white);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--gray-100);margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+.tip-card-ico{font-size:18px;flex-shrink:0}
+.tip-card-title{font-size:14px;font-weight:600;color:var(--gray-800);margin-bottom:2px}
+.tip-card-text{font-size:13px;color:var(--gray-500);line-height:1.55}
+
+@media(max-width:480px){
+  .hero-title{font-size:44px}
+  .hero-stat-val{font-size:17px}
+  .version-label{display:none}
+}
+
+/* ABOUT SECTION */
+.about-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0 4px}
+.about-flag{font-size:22px;flex-shrink:0;margin-top:2px}
+.about-tagline{font-size:15px;font-weight:600;color:var(--gray-800);margin-bottom:4px;font-family:'Playfair Display',serif;font-style:italic}
+.about-text{font-size:13px;color:var(--gray-600);line-height:1.6}
+.about-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.about-chip{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--gray-100);color:var(--gray-600);font-weight:500}
+</style>
+</head>
+<body>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Family Trip · September 2026</div>
+  <div class="hero-title">Vietnam</div>
+  <div class="hero-sub">& Bangkok</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">18</div><div class="hero-stat-lbl">Nights</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">3</div><div class="hero-stat-lbl">People</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">5</div><div class="hero-stat-lbl">Stops</div></div>
+    
+  </div>
+  <div class="hero-stops">
+    <span>האנוי</span> · <span>הוי אן</span> · <span>חו צ'י מין</span> · <span>פו קווק</span> · <span>בנקוק</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap" id="tabsWrap">
+  <div class="tabs" id="tabsRow">
+    <div class="tab active" data-tab="itinerary" onclick="switchTab('itinerary',this)">Itinerary</div>
+    <div class="tab" data-tab="flights" onclick="switchTab('flights',this)">Flights</div>
+    <div class="tab" data-tab="tips" onclick="switchTab('tips',this)">Tips</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="mainContent">
+
+  <!-- ITINERARY -->
+  <div class="tab-panel active" id="panel-itinerary">
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- FLIGHTS -->
+  <div class="tab-panel" id="panel-flights">
+    <div class="fl-header"><h2>Flights</h2><p>טיסות בינ"ל + פנימיות</p></div>
+    <div class="fl-card">
+      <div class="fl-route">
+        <div class="fl-ap"><div class="fl-code">TLV</div><div class="fl-city">תל אביב</div></div>
+        <div class="fl-arrow"><div class="fl-line"></div><div class="fl-plane">✈</div><div class="fl-line"></div></div>
+        <div class="fl-ap"><div class="fl-code">HAN</div><div class="fl-city">האנוי</div></div>
+      </div>
+      <div class="fl-meta">
+        <div class="fl-detail"><strong>4.09</strong> · עצירה בנקוק · ~11–13 שעות</div>
+        <div class="fl-price">~$500/אדם</div>
+      </div>
+      <a class="fl-btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhooagcIARIDVExWEgQIAxgBGg9qBwgBEgNIQU4YASoFCAESAVDAAQGSAQIBAg&curr=USD" target="_blank">🔍 חפש ב-Google Flights</a>
+    </div>
+    <div class="fl-card">
+      <div class="fl-route">
+        <div class="fl-ap"><div class="fl-code">PQC</div><div class="fl-city">פו קווק</div></div>
+        <div class="fl-arrow"><div class="fl-line"></div><div class="fl-plane">✈</div><div class="fl-line"></div></div>
+        <div class="fl-ap"><div class="fl-code">BKK</div><div class="fl-city">בנקוק</div></div>
+      </div>
+      <div class="fl-meta">
+        <div class="fl-detail"><strong>20.09</strong> · ישיר ~2 שעות · Bangkok Airways / AirAsia</div>
+        <div class="fl-price">~$90/אדם</div>
+      </div>
+      <a class="fl-btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhooagcIARIDUFFDEgQIAxgBGg9qBwgBEgNCQksYASoFCAESAVDAAQGSAQIBAg&curr=USD" target="_blank">🔍 חפש ב-Google Flights</a>
+    </div>
+    <div class="fl-card">
+      <div class="fl-route">
+        <div class="fl-ap"><div class="fl-code">BKK</div><div class="fl-city">בנקוק</div></div>
+        <div class="fl-arrow"><div class="fl-line"></div><div class="fl-plane">✈</div><div class="fl-line"></div></div>
+        <div class="fl-ap"><div class="fl-code">TLV</div><div class="fl-city">תל אביב</div></div>
+      </div>
+      <div class="fl-meta">
+        <div class="fl-detail"><strong>22.09</strong> · ישיר ~11 שעות · Thai Airways TG</div>
+        <div class="fl-price">~$450/אדם</div>
+      </div>
+      <a class="fl-btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhooagcIARIDQkLLEgQIAxgBGg9qBwgBEgNUTFYYASoFCAESAVDAAQGSAQIBAg&curr=USD" target="_blank">🔍 חפש ב-Google Flights</a>
+    </div>
+    <div class="int-box">
+      <div class="int-title">✈ טיסות פנימיות בוייטנאם</div>
+      <div class="int-row"><span>האנוי → דא נאנג (הוי אן)</span><span style="color:var(--teal);font-weight:600">~$35/אדם</span></div>
+      <div class="int-row"><span>דא נאנג → חו צ'י מין</span><span style="color:var(--teal);font-weight:600">~$40/אדם</span></div>
+      <div class="int-row"><span>חו צ'י מין → פו קווק</span><span style="color:var(--teal);font-weight:600">~$25/אדם</span></div>
+      <div class="int-row"><span>סה"כ טיסות פנימיות (3 אנשים)</span><span style="color:var(--teal)">~$300</span></div>
+    </div>
+    <div class="bnote">💡 הזמינו מוקדם — VietJet Air ו-Bamboo Airways זולים יותר מ-Vietnam Airlines</div>
+  </div><!-- TIPS -->
+  <div class="tab-panel" id="panel-tips">
+    <div class="tips-sec">
+      <div class="tips-sec-title">לפני הנסיעה</div>
+      <div class="tip-card"><div class="tip-card-ico">🛂</div><div><div class="tip-card-title">ויזה לוייטנאם</div><div class="tip-card-text">ישראלים זקוקים ל-E-Visa — $25/אדם, מגישים אונליין לפחות שבוע מראש. תאילנד: ללא ויזה עד 30 יום.</div></div></div>
+      <div class="tip-card"><div class="tip-card-ico">💉</div><div><div class="tip-card-title">חיסונים + בריאות</div><div class="tip-card-text">מומלץ: הפטיטיס A+B, טיפוס, טטנוס. בדקו עם רופא 6 שבועות מראש. קרם נגד יתושים חיוני.</div></div></div>
+      <div class="tip-card"><div class="tip-card-ico">💳</div><div><div class="tip-card-title">כסף ותשלומים</div><div class="tip-card-text">הוציאו דונג וייטנאמי מ-ATM מקומי. מזומן עדיף בשווקים. כרטיסי אשראי מתקבלים במלונות גדולים.</div></div></div>
+    </div>
+    <div class="tips-sec">
+      <div class="tips-sec-title">בדרך</div>
+      <div class="tip-card"><div class="tip-card-ico">🌧️</div><div><div class="tip-card-title">עונת מוסון</div><div class="tip-card-text">ספטמבר: גשמים בצפון ובמרכז, בעיקר אחה"צ. פו קווק ואזור הדרום פחות מושפעים. מעיל רוח קל.</div></div></div>
+      <div class="tip-card"><div class="tip-card-ico">🚗</div><div><div class="tip-card-title">תחבורה מקומית</div><div class="tip-card-text">Grab (אובר מקומי) — הכי נוח בערים. הוה → הוי אן: שכרו רכב פרטי דרך Hai Van Pass — שווה בשביל הנוף.</div></div></div>
+      <div class="tip-card"><div class="tip-card-ico">🍜</div><div><div class="tip-card-title">אוכל ובטיחות</div><div class="tip-card-text">שתו מים מבקבוקים בלבד. אוכל רחוב — בחרו דוכנים עם תור מקומיים. הוי אן: Cao Lau ו-White Rose חובה.</div></div></div>
+    </div>
+    <div class="tips-sec">
+      <div class="tips-sec-title">עם בת 17</div>
+      <div class="tip-card"><div class="tip-card-ico">⭐</div><div><div class="tip-card-title">חוויות מומלצות</div><div class="tip-card-text">Cu Chi Tunnels · War Remnants Museum · שיעור בישול בהוי אן · Vinpearl Safari בפו קווק · שנרקלינג</div></div></div>
+      <div class="tip-card"><div class="tip-card-ico">📱</div><div><div class="tip-card-title">קישוריות</div><div class="tip-card-text">SIM מקומית בשדה התעופה — ~$5 ל-30 יום, אינטרנט מהיר. Grab עובד עם מספר וייטנאמי.</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var STOPS = [
+  { type:'city', num:'01', city:'האנוי', dates:'4–7.09', days:'Days 1–3', nights:3,
+    icon:'🏮', iconBg:'#E53E3E', color:'#E53E3E',
+    tags:[{l:'Culture',c:'tag-culture'},{l:'Food',c:'tag-food'}],
+    acts:['Hoan Kiem Lake & Old Quarter — שכונת 36 הרחובות','Ho Chi Minh Mausoleum + Temple of Literature','Hoa Lo Prison Museum — מרגש לגיל 17','אוכל: Bun Cha, Egg Coffee, Banh Cuon','Street food walking tour בלילה'],
+    accom:'airbnb', acIcon:'🏠', acTitle:'Airbnb — מומלץ',
+    acDesc:'דירה שלמה ב-Old Quarter: $60–80/לילה. תחושה מקומית, מטבח, קרוב לכל ברגל.',
+    tip:'הזמינו Airbnb 3+ חודשים מראש — הדירות הטובות ב-Old Quarter נחטפות מהר',
+    flag:'🇻🇳', tagline:'בירת הצפון — עיר שלא נרדמת',
+    about:'האנוי יושבת בצפון וייטנאם על גדות נהר ההונג. אחת הערים העתיקות בדרום מזרח אסיה עם יותר מאלף שנות היסטוריה. אווירה מיוחדת של קולוניאליזם צרפתי לצד תרבות וייטנאמית עתיקה — בנייה ישנה, קפה על המדרכה, עשן אגרבת מהמקדשים. צפוף, רועש ומרתק.',
+    chips:['צפון וייטנאם','בירת המדינה','ים סיני — 180 ק"מ','אוכל הרחוב הטוב בוייטנאם','10 מיליון תושבים'] },
+
+  { type:'transport', icon:'✈', text:'טיסה פנימית האנוי → דא נאנג (~$35/אדם · 1.5 שעה)' },
+
+  { type:'city', num:'02', city:'הוי אן', dates:'8–12.09', days:'Days 4–8', nights:4,
+    icon:'🏮', iconBg:'#D97706', color:'#D97706',
+    tags:[{l:'Culture',c:'tag-culture'},{l:'Food',c:'tag-food'},{l:'Beach',c:'tag-beach'}],
+    acts:['Ancient Town: Japanese Bridge + Assembly Halls (UNESCO)','שיעור בישול: White Rose + Cao Lau — ספציאליטות הוי אן','חוף An Bang — שקט, בתי קפה על החוף','חייטים: להביא תמונות, לבד 3 ימים מראש','אופניים — העיר קטנה ומושלמת לרכיבה'],
+    accom:'airbnb', acIcon:'🏠', acTitle:'Airbnb — הכי מומלץ במסלול',
+    acDesc:'וילה עם בריכה מחוץ לעיר העתיקה ~$100–140/לילה לכל הבית. בתים וייטנאמיים עם חצר.',
+    tip:'שדרוג: וילה עם בריכה פרטית ~$120–150/לילה — שווה כל שקל',
+    flag:'🇻🇳', tagline:'עיר הפנסים — כאילו עצר הזמן',
+    about:'הוי אן שוכנת במרכז וייטנאם על נהר Thu Bon, כ-30 ק"מ מדא נאנג. העיר העתיקה שמורה כמעט בשלמותה מהמאות 15–19 ומוכרת כאתר UNESCO. פורט מסחר בינלאומי בעברה — מכאן השפעות יפניות, סיניות ואירופאיות בארכיטקטורה. בלילה מואר בפנסי נייר צבעוניים. קטנה, נעימה ועשירה בפרטים.',
+    chips:['מרכז וייטנאם','UNESCO World Heritage','נהר Thu Bon','30 ק"מ מדא נאנג','חייטים + אוכל + חוף'] },
+
+  
+
+    { type:'transport', icon:'✈', text:'טיסה פנימית הוי אן (דא נאנג) → חו צ\'י מין (~$40/אדם · 1.5 שעה)' },
+
+  { type:'city', num:'03', city:'חו צ\'י מין', dates:'13–15.09', days:'Days 9–11', nights:2,
+    icon:'🏙️', iconBg:'#7C3AED', color:'#7C3AED',
+    tags:[{l:'Culture',c:'tag-culture'},{l:'Food',c:'tag-food'}],
+    acts:['Cu Chi Tunnels — להגיע ב-7:30 לפני הקבוצות הגדולות','War Remnants Museum — חשוב ומרגש לגיל 17+','Reunification Palace — פנים מרשים','Ben Thanh Market + Night Market','אוכל: Com Tam, Banh Mi, Pho ב-District 1'],
+    accom:'hotel', acIcon:'🏨', acTitle:'מלון בוטיק — District 1',
+    acDesc:'מלון $80–90/לילה עם קונסיירז\'. ב-District 1 Airbnb עולה כמו מלון אבל שירות נמוך יותר.',
+    tip:'Cu Chi בבוקר מוקדם (7:30) — לפני הקבוצות הגדולות, הרבה יותר חוויתי',
+    flag:'🇻🇳', tagline:'מטרופולין הדרום — אנרגיה שלא נעצרת',
+    about:'חו צ\'י מין סיטי, שידועה עדיין בשמה הישן סייגון, היא העיר הגדולה בוייטנאם עם כ-13 מיליון תושב. שוכנת בדרום המדינה על נהר Saigon. שונה לחלוטין מהאנוי — מהירה, מודרנית, קפיטליסטית ותוססת. District 1 הוא הלב הפועם עם ניגוד חד בין בניינים קולוניאליים לגורדי שחקים חדשים.',
+    chips:['דרום וייטנאם','העיר הגדולה בוייטנאם','לשעבר סייגון','דלתא המקונג — 70 ק"מ','מרכז עסקי ותיירותי'] },
+
+  { type:'transport', icon:'✈', text:'טיסה חו צ\'י מין → פו קווק (~$25/אדם · 50 דקות)' },
+
+  { type:'city', num:'04', city:'פו קווק', dates:'16–20.09', days:'Days 12–16', nights:4,
+    icon:'🏖️', iconBg:'#2563EB', color:'#2563EB',
+    tags:[{l:'Beach',c:'tag-beach'},{l:'Nature',c:'tag-nature'},{l:'Food',c:'tag-food'}],
+    acts:['Sao Beach — שוניות אלמוג, מים טורקיז, הכי יפה באי','Long Beach — שקיעות מושלמות','שנרקלינג An Thoi Islands (~$15/אדם)','Vinpearl Safari — מומלץ עם בת 17','Night Market Duong Dong — מאכלי ים טריים','Pepper Farm Tour — פלפל שחור מפורסם עולמי'],
+    accom:'resort', acIcon:'🏖️', acTitle:'ריזורט — חובה כאן',
+    acDesc:'ריזורט עם בריכה + ספא: Long Beach / Sao Beach, 4★ ~$110–130/לילה. Airbnb חסר תשתית.',
+    tip:'שדרוג: JW Marriott או Salinda Resort — בריכת אינפיניטי + ספא + ארוחת בוקר',
+    flag:'🇻🇳', tagline:'אי הפנינה — וייטנאם על החוף',
+    about:'פו קווק הוא האי הגדול ביותר של וייטנאם, ממוקם במפרץ תאילנד ליד גבול קמבודיה. עד לפני כ-15 שנה היה כפר דייגים נשכח — היום הוא יעד תיירות מתפתח עם חופים בין היפים בדרום מזרח אסיה. המים שקופים ורדודים, הסנרקלינג מצוין, והאי שומר עדיין על אווירה נינוחה יחסית.',
+    chips:['מפרץ תאילנד','דרום מערב וייטנאם','45 ק"מ מרוחק','6 שעות מת"א לבנקוק + 2 שעות','אי הפנינה הוייטנאמי'] },
+
+  { type:'transport', icon:'✈', text:'טיסה פו קווק → בנקוק ישיר (~$90/אדם · ~2 שעות)' },
+
+  { type:'city', num:'05', city:'בנקוק', dates:'20–22.09', days:'Days 17–19', nights:2,
+    icon:'🛕', iconBg:'#B45309', color:'#B45309',
+    tags:[{l:'Food',c:'tag-food'},{l:'Culture',c:'tag-culture'}],
+    acts:['Chatuchak Weekend Market (אם סוף שבוע)','Chinatown Yaowarat — אוכל רחוב בלילה','Wat Pho + Wat Arun — מקדשים מרשימים','ספא תאילנדי — מסאז\' עמוק ~$15/שעה','MBK / Siam Paragon לקניות אחרונות'],
+    accom:'hotel', acIcon:'🏨', acTitle:'מלון — גמיש לפי אזור',
+    acDesc:'Sukhumvit/Silom למרכז, Khao San לאווירה. מלון 3★ טוב $70–90/לילה עם ארוחת בוקר.',
+    tip:'2 לילות קצר — העדיפו פחות אטרקציות ויותר שיטוט באוכל ובשווקים',
+    flag:'🇹🇭', tagline:'בירת תאילנד — כאוס יפהפה',
+    about:'בנקוק, או קרונג תפ בשם המקומי, היא בירת תאילנד ואחת הערים התיירותיות ביותר בעולם. שוכנת על נהר Chao Phraya בדלתא. ניגוד מוחלט: מקדשי זהב ליד מרכזי קניות ענקיים, אוכל רחוב ב-50 באט ליד מסעדות מישלן. בלילה מתעוררת לחלוטין — אחת הערים הכי שוות לאוכל בעולם.',
+    chips:['בירת תאילנד','דרום מזרח אסיה','נהר Chao Phraya','10 מיליון תושב','שוק לילה + ספא + מקדשים'] }
+];
+
+function switchTab(id, el) {
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function buildTimeline() {
+  var tl = document.getElementById('timeline');
+  STOPS.forEach(function(s) {
+    if (s.type === 'transport') {
+      var d = document.createElement('div');
+      d.className = 'transport-strip';
+      d.innerHTML = '<span>' + s.icon + '</span><span>' + s.text + '</span><div class="t-line"></div>';
+      tl.appendChild(d);
+      return;
+    }
+    var tagsHtml = s.tags.map(function(t){ return '<span class="tag ' + t.c + '">' + t.l + '</span>'; }).join('');
+    var actsHtml = s.acts.map(function(a){
+      return '<li><span class="act-dot" style="background:' + s.color + '"></span>' + a + '</li>';
+    }).join('');
+
+    var item = document.createElement('div');
+    item.className = 'tl-item';
+    item.innerHTML =
+      '<div class="tl-spine">' +
+        '<div class="tl-icon" style="background:' + s.iconBg + '">' + s.icon + '</div>' +
+      '</div>' +
+      '<div class="tl-body">' +
+        '<div class="tl-header">' +
+          '<div class="tl-city">' + s.city + '</div>' +
+          '<span class="tl-badge">' + s.nights + ' nights</span>' +
+        '</div>' +
+        '<div class="tl-days">' + s.days + ' · ' + s.dates + '</div>' +
+        '<div class="tl-tags">' + tagsHtml + '</div>' +
+        '<div class="tl-card">' +
+          (s.about ? '<div class="card-section">' +
+            '<div class="section-lbl">על המקום</div>' +
+            '<div class="about-row">' +
+              '<div class="about-flag">' + s.flag + '</div>' +
+              '<div>' +
+                '<div class="about-tagline">' + s.tagline + '</div>' +
+                '<div class="about-text">' + s.about + '</div>' +
+                '<div class="about-chips">' + (s.chips||[]).map(function(c){return '<span class="about-chip">'+c+'</span>';}).join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' : '') +
+          '<div class="card-section">' +
+            '<div class="section-lbl">מה לעשות</div>' +
+            '<ul class="act-list">' + actsHtml + '</ul>' +
+          '</div>' +
+          '<div class="card-section stay-section">' +
+            '<div class="section-lbl">לינה</div>' +
+            '<div class="accom-row ' + s.accom + '">' +
+              '<div class="accom-ico">' + s.acIcon + '</div>' +
+              '<div><div class="accom-title">' + s.acTitle + '</div>' +
+              '<div class="accom-desc">' + s.acDesc + '</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-section tip-section">' +
+            '<div class="tip-row">' +
+              '<div class="tip-ico">💡</div>' +
+              '<div class="tip-text">' + s.tip + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    tl.appendChild(item);
+  });
+}
+
+buildTimeline();
+</script>
+</body>
+</html>

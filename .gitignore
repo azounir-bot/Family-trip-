@@ -1,0 +1,14 @@
+# API Keys and secrets
+אפליקציה/API KEY
+אפליקציה/files.zip
+אפליקציה/vietnam-app.zip
+
+# Build artifacts
+אפליקציה/vietnam-app/
+אפליקציה/vietnam-deploy/
+אפליקציה/files/
+אפליקציה/OLD
+אפליקציה/OLD INDEX
+
+# Node
+node_modules/
